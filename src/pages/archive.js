@@ -1,132 +1,11 @@
 import React, { useRef, useEffect } from 'react';
 import { graphql } from 'gatsby';
 import PropTypes from 'prop-types';
-import styled from 'styled-components';
 import { srConfig } from '@config';
 import sr from '@utils/sr';
 import { Layout, Seo } from '@components';
 import { Icon } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
-
-const StyledTableContainer = styled.div`
-  margin: 100px -20px;
-
-  @media (max-width: 768px) {
-    margin: 50px -10px;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-
-    .hide-on-mobile {
-      @media (max-width: 768px) {
-        display: none;
-      }
-    }
-
-    tbody tr {
-      &:hover,
-      &:focus {
-        background-color: var(--light-navy);
-      }
-    }
-
-    th,
-    td {
-      padding: 10px;
-      text-align: left;
-
-      &:first-child {
-        padding-left: 20px;
-
-        @media (max-width: 768px) {
-          padding-left: 10px;
-        }
-      }
-      &:last-child {
-        padding-right: 20px;
-
-        @media (max-width: 768px) {
-          padding-right: 10px;
-        }
-      }
-
-      svg {
-        width: 20px;
-        height: 20px;
-      }
-    }
-
-    tr {
-      cursor: default;
-
-      td:first-child {
-        border-top-left-radius: var(--border-radius);
-        border-bottom-left-radius: var(--border-radius);
-      }
-      td:last-child {
-        border-top-right-radius: var(--border-radius);
-        border-bottom-right-radius: var(--border-radius);
-      }
-    }
-
-    td {
-      &.year {
-        padding-right: 20px;
-
-        @media (max-width: 768px) {
-          padding-right: 10px;
-          font-size: var(--fz-sm);
-        }
-      }
-
-      &.title {
-        padding-top: 15px;
-        padding-right: 20px;
-        color: var(--lightest-slate);
-        font-size: var(--fz-xl);
-        font-weight: 600;
-        line-height: 1.25;
-      }
-
-      &.company {
-        font-size: var(--fz-lg);
-        white-space: nowrap;
-      }
-
-      &.tech {
-        font-size: var(--fz-xxs);
-        font-family: var(--font-mono);
-        line-height: 1.5;
-        .separator {
-          margin: 0 5px;
-        }
-        span {
-          display: inline-block;
-        }
-      }
-
-      &.links {
-        min-width: 100px;
-
-        div {
-          display: flex;
-          align-items: center;
-
-          a {
-            ${({ theme }) => theme.mixins.flexCenter};
-            flex-shrink: 0;
-          }
-
-          a + a {
-            margin-left: 10px;
-          }
-        }
-      }
-    }
-  }
-`;
 
 const ArchivePage = ({ location, data }) => {
   const projects = data.allMarkdownRemark.edges;
@@ -145,6 +24,11 @@ const ArchivePage = ({ location, data }) => {
     revealProjects.current.forEach((ref, i) => sr.reveal(ref, srConfig(i * 10)));
   }, []);
 
+  // Every cell: the outer ones get extra padding to line up with the page edge
+  const cellClass = 'p-10 text-left first:pl-20 last:pr-20 max-md:first:pl-10 max-md:last:pr-10';
+  // Body cells: the row's hover background gets rounded ends
+  const tdClass = `${cellClass} first:rounded-l last:rounded-r`;
+
   return (
     <Layout location={location}>
       <main>
@@ -153,15 +37,15 @@ const ArchivePage = ({ location, data }) => {
           <p className="subtitle">A big list of things I’ve worked on</p>
         </header>
 
-        <StyledTableContainer ref={revealTable}>
-          <table>
+        <div ref={revealTable} className="-mx-20 my-100 max-md:-mx-10 max-md:my-50">
+          <table className="w-full border-collapse">
             <thead>
-              <tr>
-                <th>Year</th>
-                <th>Title</th>
-                <th className="hide-on-mobile">Made at</th>
-                <th className="hide-on-mobile">Built with</th>
-                <th>Link</th>
+              <tr className="cursor-default">
+                <th className={cellClass}>Year</th>
+                <th className={cellClass}>Title</th>
+                <th className={`${cellClass} max-md:hidden`}>Made at</th>
+                <th className={`${cellClass} max-md:hidden`}>Built with</th>
+                <th className={cellClass}>Link</th>
               </tr>
             </thead>
             <tbody>
@@ -170,28 +54,37 @@ const ArchivePage = ({ location, data }) => {
                   const { date, github, external, ios, android, title, tech, company } =
                     node.frontmatter;
                   return (
-                    <tr key={i} ref={el => (revealProjects.current[i] = el)}>
-                      <td className="overline-text year">{`${new Date(date).getUTCFullYear()}`}</td>
+                    <tr
+                      key={i}
+                      ref={el => (revealProjects.current[i] = el)}
+                      className="cursor-default hover:bg-light-navy focus:bg-light-navy">
+                      <td className={`${tdClass} pr-20 overline-text max-md:pr-10 max-md:text-sm`}>
+                        {`${new Date(date).getUTCFullYear()}`}
+                      </td>
 
-                      <td className="title">{title}</td>
+                      <td
+                        className={`${tdClass} pt-15 pr-20 text-xl leading-[1.25] font-semibold text-lightest-slate`}>
+                        {title}
+                      </td>
 
-                      <td className="company hide-on-mobile">
+                      <td className={`${tdClass} text-lg whitespace-nowrap max-md:hidden`}>
                         {company ? <span>{company}</span> : <span>—</span>}
                       </td>
 
-                      <td className="tech hide-on-mobile">
+                      <td
+                        className={`${tdClass} font-mono text-xxs leading-[1.5] max-md:hidden [&_span]:inline-block`}>
                         {tech?.length > 0 &&
                           tech.map((item, i) => (
                             <span key={i}>
                               {item}
                               {''}
-                              {i !== tech.length - 1 && <span className="separator">&middot;</span>}
+                              {i !== tech.length - 1 && <span className="mx-5">&middot;</span>}
                             </span>
                           ))}
                       </td>
 
-                      <td className="links">
-                        <div>
+                      <td className={`${tdClass} min-w-100 [&_svg]:size-20`}>
+                        <div className="flex items-center [&_a]:flex [&_a]:shrink-0 [&_a]:items-center [&_a]:justify-center [&_a+a]:ml-10">
                           {external && (
                             <a href={external} aria-label="External Link">
                               <Icon name="External" />
@@ -219,7 +112,7 @@ const ArchivePage = ({ location, data }) => {
                 })}
             </tbody>
           </table>
-        </StyledTableContainer>
+        </div>
       </main>
     </Layout>
   );
