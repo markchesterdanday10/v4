@@ -1,5 +1,4 @@
 import { createGlobalStyle } from 'styled-components';
-import TransitionStyles from './TransitionStyles';
 import PrismStyles from './PrismStyles';
 
 const GlobalStyle = createGlobalStyle`
@@ -437,8 +436,6 @@ const GlobalStyle = createGlobalStyle`
   .gatsby-image-outer-wrapper {
     height: 100%;
   }
-
-  ${TransitionStyles};
 
   ${PrismStyles};
 `;
