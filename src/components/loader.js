@@ -73,8 +73,8 @@ const Loader = ({ finishLoading }) => {
 
   // Lock scrolling while the loader is shown
   useEffect(() => {
-    document.body.classList.add('hidden');
-    return () => document.body.classList.remove('hidden');
+    document.body.classList.add('loading');
+    return () => document.body.classList.remove('loading');
   }, []);
 
   useEffect(() => {

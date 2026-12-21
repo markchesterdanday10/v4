@@ -84,11 +84,11 @@ const GlobalStyle = createGlobalStyle`
       font-size: var(--fz-lg);
     }
 
-    &.hidden {
+    &.loading {
       overflow: hidden;
     }
 
-    &.blur {
+    &.menu-open {
       overflow: hidden;
 
       header {
@@ -389,7 +389,7 @@ const GlobalStyle = createGlobalStyle`
     color: var(--green);
   }
 
-  .overline {
+  .overline-text {
     color: var(--green);
     font-family: var(--font-mono);
     font-size: var(--fz-md);
