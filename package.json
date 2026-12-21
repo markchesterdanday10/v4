@@ -34,6 +34,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "animejs": "^5.1.0",
     "babel-plugin-styled-components": "^2.4.0",
+    "clsx": "^2.1.1",
     "gatsby": "^5.16.1",
     "gatsby-plugin-google-analytics": "^5.16.0",
     "gatsby-plugin-image": "^3.16.0",
