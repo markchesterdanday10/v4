@@ -1,0 +1,149 @@
+/*
+ * Custom utilities for the patterns that are too involved for a list of plain utilities
+ * (pseudo-elements, hover states of children). Like any Tailwind utility they work with
+ * variants, e.g. `max-md:card-shadow` or `[&_a]:inline-link` for links in Markdown HTML.
+ */
+
+/* Green link with an underline that grows in on hover */
+@utility inline-link {
+  display: inline-block;
+  position: relative;
+  color: var(--color-green);
+  transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-green);
+    outline: 0;
+
+    &::after {
+      width: 100%;
+    }
+
+    & > * {
+      color: var(--color-green) !important;
+      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+    }
+  }
+
+  &::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 1px;
+    position: relative;
+    bottom: 0.37em;
+    background-color: var(--color-green);
+    opacity: 0.5;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+    }
+  }
+}
+
+/* Outlined green button that lifts onto a solid shadow on hover: btn-sm, btn and btn-lg */
+@utility btn {
+  color: var(--color-green);
+  background-color: transparent;
+  border: 1px solid var(--color-green);
+  border-radius: var(--radius);
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  line-height: 1;
+  text-decoration: none;
+  padding: 1.25rem 1.75rem;
+  transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    box-shadow: 4px 4px 0 0 var(--color-green);
+    transform: translate(-5px, -5px);
+  }
+
+  /* No inline-link underline when the button sits in a paragraph */
+  &::after {
+    display: none !important;
+  }
+}
+
+@utility btn-sm {
+  color: var(--color-green);
+  background-color: transparent;
+  border: 1px solid var(--color-green);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  line-height: 1;
+  text-decoration: none;
+  transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    box-shadow: 3px 3px 0 0 var(--color-green);
+    transform: translate(-4px, -4px);
+  }
+
+  &::after {
+    display: none !important;
+  }
+}
+
+@utility btn-lg {
+  color: var(--color-green);
+  background-color: transparent;
+  border: 1px solid var(--color-green);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.75rem;
+  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  line-height: 1;
+  text-decoration: none;
+  transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    box-shadow: 4px 4px 0 0 var(--color-green);
+    transform: translate(-5px, -5px);
+  }
+
+  &::after {
+    display: none !important;
+  }
+}
+
+/* Soft navy drop shadow that deepens on hover */
+@utility card-shadow {
+  box-shadow: 0 10px 30px -15px var(--color-navy-shadow);
+  transition: all var(--default-transition-duration) var(--default-transition-timing-function);
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 20px 30px -15px var(--color-navy-shadow);
+  }
+}
+
+/* Unstyled list with green ▹ markers */
+@utility fancy-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: var(--text-lg);
+
+  & li {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 10px;
+
+    &::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--color-green);
+    }
+  }
+}
