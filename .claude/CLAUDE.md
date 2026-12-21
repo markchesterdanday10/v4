@@ -14,7 +14,7 @@ Node version is pinned in `.nvmrc` (24, run `nvm install`; Gatsby 5 supports Nod
 - `npm run format`: Prettier over all js/jsx/json/md
 - Lint: `npx eslint .` (ESLint 9 flat config in `eslint.config.js`, ported from `@upstatement/eslint-config/react`; formatting is left to Prettier via `@upstatement/prettier-config`). ESLint stays on 9 and Babel on 7 until eslint-plugin-react / jsx-a11y / @babel/eslint-parser support ESLint 10 and Gatsby supports Babel 8.
 
-There is no test suite. A Husky pre-commit hook runs `lint-staged`, which applies `prettier --write` and `eslint --fix` to staged files.
+There is no test suite. A Husky pre-commit hook runs `lint-staged`, which applies `prettier --write` (which also sorts Tailwind classes) and `eslint --fix` to staged files.
 
 ## Architecture
 
@@ -37,19 +37,34 @@ To change what the site shows, edit or add Markdown; components rarely need to c
 
 **Site config**: `src/config.js` holds the email, social links, nav links, brand colors and `srConfig()` (ScrollReveal options). `gatsby-config.js` holds the site metadata (title, description, siteUrl, twitter), the manifest, the remark plugin chain (`gatsby-remark-code-titles` must come before `gatsby-remark-prismjs`) and the Google Analytics ID. Personal identity is spread across `src/config.js`, `gatsby-config.js`, `src/components/sections/{hero,about}.js`, `src/images/me.jpg`, `static/resume.pdf` and `static/og.png`.
 
-**Layout and animation**: every page wraps itself in `<Layout location={location}>` (`src/components/layout.js`). Layout provides the styled-components `StyleSheetManager` (vendor prefixes on) and `ThemeProvider`, `GlobalStyle`, Nav, the fixed side Social/Email rails and the Footer. On `/` it first shows the animated `Loader` (animejs) and mounts the content when the animation finishes, then scrolls to `location.hash`. Sections reveal on scroll through the shared `sr` instance (`src/utils/sr.js`, null during SSR) and `sr.reveal(ref.current, srConfig())`, skipped when `usePrefersReducedMotion()` is true. Keep this guard pattern in new animated components.
+**Layout and animation**: every page wraps itself in `<Layout location={location}>` (`src/components/layout.js`). Layout renders the skip link, Nav, the fixed side Social/Email rails and the Footer. On `/` it first shows the animated `Loader` (animejs) and mounts the content when the animation finishes, then scrolls to `location.hash`. Sections reveal on scroll through the shared `sr` instance (`src/utils/sr.js`, null during SSR) and `sr.reveal(ref.current, srConfig())`, skipped when `usePrefersReducedMotion()` is true. Keep this guard pattern in new animated components.
 
 **Head / SEO**: pages and templates export a Gatsby Head API `Head` that renders `<Seo title=... pathname={location.pathname} />` (`src/components/seo.js`); `<html lang>` is set in `gatsby-ssr.js`. Don't attach `Head.propTypes`: Gatsby strips the `Head` export from the page bundle, so that statement throws in `gatsby develop`.
 
-**React 19 / styled-components 6 rules**:
+**React 19 rules**:
 
 - every `<CSSTransition>` needs a `nodeRef` attached to the animated DOM element (`findDOMNode` is gone); function components take `ref` as a normal prop (see `Menu`).
-- props that only drive styles must be transient (`$menuOpen`), otherwise styled-components forwards them to the DOM.
 - anything rendered at build time must render identically in the browser: format dates with an explicit locale and `timeZone: 'UTC'` to avoid hydration errors.
 
-**Styling**: styled-components only. Design tokens are CSS custom properties in `src/styles/variables.js` (colors `--navy`, `--slate`, `--green`…, font sizes `--fz-*`, fonts). Reusable CSS snippets are in `src/styles/mixins.js` and are used as `${({ theme }) => theme.mixins.flexCenter}`. Breakpoints are in `theme.bp`. Shared classes (`.numbered-heading`, `.big-heading`, etc.) live in `GlobalStyle.js`.
+**Styling**: Tailwind CSS v4 utility classes, compiled by `@tailwindcss/postcss` through `gatsby-plugin-postcss` (`postcss.config.js`). `src/styles/global.css` is the single entry, imported in `gatsby-browser.js`; it pulls in the partials next to it:
 
-Components are re-exported through barrel files (`src/components/index.js`, `src/components/icons/index.js`, `src/hooks/index.js`, `src/styles/index.js`, `src/utils/index.js`). Add new modules to the matching barrel.
+- `global.css`: the `@theme` design tokens (colors such as `navy`, `slate`, `green`; text sizes `xxs`…`heading`; breakpoints `xs` 480, `sm` 600, `md` 768, `lg` 1080), the custom variants (`hover:` also on touch devices, `short-screen:`) and layout variables such as `--nav-height`.
+- `base.css`: element styles (the old GlobalStyle); `fonts.css`: `@font-face`; `transitions.css`: the react-transition-group classes; `prism.css`: code highlighting.
+- `utilities.css`: custom `@utility` classes for the shared styles: `btn`, `btn-sm`, `btn-lg`, `inline-link`, `card-shadow`, `fancy-list`, `big-heading`, `medium-heading`, `numbered-heading`, `overline-text`, `subtitle`, `breadcrumb`, `skip-to-content`.
+
+Conventions and pitfalls:
+
+- `--spacing` is `1px`, so spacing utilities count pixels (`p-25` is 25px, `mb-100` is 100px). Line heights given as numbers count pixels too: write ratios as `leading-[1.5]`.
+- The design is desktop-first: use `max-md:`, `max-xs:`… (`max-md:` means below 768px).
+- Preflight is not imported, so browser defaults that `base.css` doesn't reset still apply.
+- Combine conditional classes with `clsx`. `prettier-plugin-tailwindcss` sorts class lists (also inside `clsx()`).
+- Markdown HTML (`dangerouslySetInnerHTML`) is styled from its container with arbitrary variants such as `[&_a]:inline-link` or `[&_p]:my-[1em]`.
+- `before:`/`after:` also set `content`; to change a pseudo-element whose content comes from a custom utility or `base.css` (e.g. `numbered-heading`), use `[&::before]:` instead.
+- `mx-`/`my-`/`px-`/`py-` are logical properties: under `writing-mode: vertical-*` use physical values such as `m-[20px_auto]`.
+- `translate-*` sets the CSS `translate` property, which composes with `transform`.
+- Class names that match Tailwind utilities (`hidden`, `blur`, `overline`…) get that utility's styles: don't use them as plain hooks.
+
+Components are re-exported through barrel files (`src/components/index.js`, `src/components/icons/index.js`, `src/hooks/index.js`, `src/utils/index.js`). Add new modules to the matching barrel.
 
 ## Attribution
 
