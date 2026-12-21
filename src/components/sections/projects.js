@@ -1,169 +1,10 @@
 import React, { createRef, useState, useEffect, useRef } from 'react';
 import { Link, useStaticQuery, graphql } from 'gatsby';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
-import styled from 'styled-components';
 import { srConfig } from '@config';
 import sr from '@utils/sr';
 import { Icon } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
-
-const StyledProjectsSection = styled.section`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  h2 {
-    font-size: clamp(24px, 5vw, var(--fz-heading));
-  }
-
-  .archive-link {
-    font-family: var(--font-mono);
-    font-size: var(--fz-sm);
-    &:after {
-      bottom: 0.1em;
-    }
-  }
-
-  .projects-grid {
-    ${({ theme }) => theme.mixins.resetList};
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    grid-gap: 15px;
-    position: relative;
-    margin-top: 50px;
-
-    @media (max-width: 1080px) {
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    }
-  }
-
-  .more-button {
-    ${({ theme }) => theme.mixins.button};
-    margin: 80px auto 0;
-  }
-`;
-
-const StyledProject = styled.li`
-  position: relative;
-  cursor: default;
-  transition: var(--transition);
-
-  @media (prefers-reduced-motion: no-preference) {
-    &:hover,
-    &:focus-within {
-      .project-inner {
-        transform: translateY(-7px);
-      }
-    }
-  }
-
-  a {
-    position: relative;
-    z-index: 1;
-  }
-
-  .project-inner {
-    ${({ theme }) => theme.mixins.boxShadow};
-    ${({ theme }) => theme.mixins.flexBetween};
-    flex-direction: column;
-    align-items: flex-start;
-    position: relative;
-    height: 100%;
-    padding: 2rem 1.75rem;
-    border-radius: var(--border-radius);
-    background-color: var(--light-navy);
-    transition: var(--transition);
-    overflow: auto;
-  }
-
-  .project-top {
-    ${({ theme }) => theme.mixins.flexBetween};
-    margin-bottom: 35px;
-
-    .folder {
-      color: var(--green);
-      svg {
-        width: 40px;
-        height: 40px;
-      }
-    }
-
-    .project-links {
-      display: flex;
-      align-items: center;
-      margin-right: -10px;
-      color: var(--light-slate);
-
-      a {
-        ${({ theme }) => theme.mixins.flexCenter};
-        padding: 5px 7px;
-
-        &.external {
-          svg {
-            width: 22px;
-            height: 22px;
-            margin-top: -4px;
-          }
-        }
-
-        svg {
-          width: 20px;
-          height: 20px;
-        }
-      }
-    }
-  }
-
-  .project-title {
-    margin: 0 0 10px;
-    color: var(--lightest-slate);
-    font-size: var(--fz-xxl);
-
-    a {
-      position: static;
-
-      &:before {
-        content: '';
-        display: block;
-        position: absolute;
-        z-index: 0;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-      }
-    }
-  }
-
-  .project-description {
-    color: var(--light-slate);
-    font-size: 17px;
-
-    a {
-      ${({ theme }) => theme.mixins.inlineLink};
-    }
-  }
-
-  .project-tech-list {
-    display: flex;
-    align-items: flex-end;
-    flex-grow: 1;
-    flex-wrap: wrap;
-    padding: 0;
-    margin: 20px 0 0 0;
-    list-style: none;
-
-    li {
-      font-family: var(--font-mono);
-      font-size: var(--fz-xxs);
-      line-height: 1.75;
-
-      &:not(:last-of-type) {
-        margin-right: 15px;
-      }
-    }
-  }
-`;
 
 const Projects = () => {
   const data = useStaticQuery(graphql`
@@ -219,15 +60,20 @@ const Projects = () => {
     const { github, external, title, tech } = frontmatter;
 
     return (
-      <div className="project-inner">
+      <div className="relative flex h-full flex-col items-start justify-between overflow-auto rounded bg-light-navy px-28 py-32 card-shadow transition-all motion-safe:group-focus-within:-translate-y-7 motion-safe:group-hover:-translate-y-7">
         <header>
-          <div className="project-top">
-            <div className="folder">
+          <div className="mb-35 flex items-center justify-between">
+            <div className="text-green [&_svg]:size-40">
               <Icon name="Folder" />
             </div>
-            <div className="project-links">
+            <div className="-mr-10 flex items-center text-light-slate">
               {github && (
-                <a href={github} aria-label="GitHub Link" target="_blank" rel="noreferrer">
+                <a
+                  href={github}
+                  aria-label="GitHub Link"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="relative z-1 flex items-center justify-center px-7 py-5 [&_svg]:size-20">
                   <Icon name="GitHub" />
                 </a>
               )}
@@ -235,29 +81,39 @@ const Projects = () => {
                 <a
                   href={external}
                   aria-label="External Link"
-                  className="external"
                   target="_blank"
-                  rel="noreferrer">
+                  rel="noreferrer"
+                  className="relative z-1 flex items-center justify-center px-7 py-5 [&_svg]:-mt-4 [&_svg]:size-22">
                   <Icon name="External" />
                 </a>
               )}
             </div>
           </div>
 
-          <h3 className="project-title">
-            <a href={external} target="_blank" rel="noreferrer">
+          <h3 className="mx-0 mt-0 mb-10 text-xxl text-lightest-slate">
+            {/* The ::before stretches the link over the whole card */}
+            <a
+              href={external}
+              target="_blank"
+              rel="noreferrer"
+              className="static z-1 before:absolute before:top-0 before:left-0 before:z-0 before:block before:size-full">
               {title}
             </a>
           </h3>
 
-          <div className="project-description" dangerouslySetInnerHTML={{ __html: html }} />
+          <div
+            className="text-[17px] text-light-slate [&_a]:inline-link [&_a]:z-1"
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
         </header>
 
         <footer>
           {tech && (
-            <ul className="project-tech-list">
+            <ul className="mx-0 mt-20 mb-0 flex grow list-none flex-wrap items-end p-0">
               {tech.map((tech, i) => (
-                <li key={i}>{tech}</li>
+                <li key={i} className="font-mono text-xxs leading-[1.75] not-last-of-type:mr-15">
+                  {tech}
+                </li>
               ))}
             </ul>
           )}
@@ -266,20 +122,30 @@ const Projects = () => {
     );
   };
 
-  return (
-    <StyledProjectsSection>
-      <h2 ref={revealTitle}>Other Noteworthy Projects</h2>
+  // The card lifts when hovered or when a link in it is focused
+  const projectClass = 'group relative cursor-default transition-all';
 
-      <Link className="inline-link archive-link" to="/archive" ref={revealArchiveLink}>
+  return (
+    <section className="flex flex-col items-center">
+      <h2 ref={revealTitle} className="text-[clamp(24px,5vw,var(--text-heading))]">
+        Other Noteworthy Projects
+      </h2>
+
+      <Link
+        className="inline-link font-mono text-sm after:bottom-[0.1em]"
+        to="/archive"
+        ref={revealArchiveLink}>
         view the archive
       </Link>
 
-      <ul className="projects-grid">
+      <ul className="relative mx-0 mt-50 mb-0 grid list-none grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-15 p-0 max-lg:grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
         {prefersReducedMotion ? (
           <>
             {projectsToShow &&
               projectsToShow.map(({ node }, i) => (
-                <StyledProject key={i}>{projectInner(node)}</StyledProject>
+                <li key={i} className={projectClass}>
+                  {projectInner(node)}
+                </li>
               ))}
           </>
         ) : (
@@ -292,24 +158,25 @@ const Projects = () => {
                   classNames="fadeup"
                   timeout={i >= GRID_LIMIT ? (i - GRID_LIMIT) * 300 : 300}
                   exit={false}>
-                  <StyledProject
+                  <li
                     key={i}
                     ref={revealProjects.current[i]}
+                    className={projectClass}
                     style={{
                       transitionDelay: `${i >= GRID_LIMIT ? (i - GRID_LIMIT) * 100 : 0}ms`,
                     }}>
                     {projectInner(node)}
-                  </StyledProject>
+                  </li>
                 </CSSTransition>
               ))}
           </TransitionGroup>
         )}
       </ul>
 
-      <button className="more-button" onClick={() => setShowMore(!showMore)}>
+      <button className="mx-auto mt-80 mb-0 btn" onClick={() => setShowMore(!showMore)}>
         Show {showMore ? 'Less' : 'More'}
       </button>
-    </StyledProjectsSection>
+    </section>
   );
 };
 
