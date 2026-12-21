@@ -16,6 +16,12 @@
 @import './prism.css';
 @import './utilities.css';
 
+/*
+ * Tailwind only applies `hover:` on devices that can hover. The site's styles have always used
+ * plain :hover (a tap triggers it on touch screens), as do base.css and utilities.css: keep that.
+ */
+@custom-variant hover (&:hover);
+
 /* Design tokens. Each namespace below generates utilities, e.g. `bg-navy`, `text-xxl`, `max-md:` */
 @theme {
   /* Only the site palette: no Tailwind default colors */
