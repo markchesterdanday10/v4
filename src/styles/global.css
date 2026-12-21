@@ -97,32 +97,5 @@
     --ham-after: bottom 0.1s ease-in 0.25s, transform 0.22s cubic-bezier(0.55, 0.055, 0.675, 0.19);
     --ham-after-active:
       bottom 0.1s ease-out, transform 0.22s cubic-bezier(0.215, 0.61, 0.355, 1) 0.12s;
-
-    /* TODO(tailwind): legacy names still used by styled-components; remove after the migration */
-    --dark-navy: var(--color-dark-navy);
-    --navy: var(--color-navy);
-    --light-navy: var(--color-light-navy);
-    --lightest-navy: var(--color-lightest-navy);
-    --navy-shadow: var(--color-navy-shadow);
-    --dark-slate: var(--color-dark-slate);
-    --slate: var(--color-slate);
-    --light-slate: var(--color-light-slate);
-    --lightest-slate: var(--color-lightest-slate);
-    --white: var(--color-white);
-    --green: var(--color-green);
-    --green-tint: var(--color-green-tint);
-    --pink: var(--color-pink);
-    --blue: var(--color-blue);
-    --fz-xxs: var(--text-xxs);
-    --fz-xs: var(--text-xs);
-    --fz-sm: var(--text-sm);
-    --fz-md: var(--text-md);
-    --fz-lg: var(--text-lg);
-    --fz-xl: var(--text-xl);
-    --fz-xxl: var(--text-xxl);
-    --fz-heading: var(--text-heading);
-    --border-radius: var(--radius);
-    --easing: var(--default-transition-timing-function);
-    --transition: all var(--default-transition-duration) var(--easing);
   }
 }
