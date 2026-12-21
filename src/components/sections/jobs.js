@@ -1,168 +1,11 @@
 import React, { createRef, useState, useEffect, useRef } from 'react';
 import { useStaticQuery, graphql } from 'gatsby';
 import { CSSTransition } from 'react-transition-group';
-import styled from 'styled-components';
+import clsx from 'clsx';
 import { srConfig } from '@config';
 import { KEY_CODES } from '@utils';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
-
-const StyledJobsSection = styled.section`
-  max-width: 700px;
-
-  .inner {
-    display: flex;
-
-    @media (max-width: 600px) {
-      display: block;
-    }
-
-    // Prevent container from jumping
-    @media (min-width: 700px) {
-      min-height: 340px;
-    }
-  }
-`;
-
-const StyledTabList = styled.div`
-  position: relative;
-  z-index: 3;
-  width: max-content;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-
-  @media (max-width: 600px) {
-    display: flex;
-    overflow-x: auto;
-    width: calc(100% + 100px);
-    padding-left: 50px;
-    margin-left: -50px;
-    margin-bottom: 30px;
-  }
-  @media (max-width: 480px) {
-    width: calc(100% + 50px);
-    padding-left: 25px;
-    margin-left: -25px;
-  }
-
-  li {
-    &:first-of-type {
-      @media (max-width: 600px) {
-        margin-left: 50px;
-      }
-      @media (max-width: 480px) {
-        margin-left: 25px;
-      }
-    }
-    &:last-of-type {
-      @media (max-width: 600px) {
-        padding-right: 50px;
-      }
-      @media (max-width: 480px) {
-        padding-right: 25px;
-      }
-    }
-  }
-`;
-
-const StyledTabButton = styled.button`
-  ${({ theme }) => theme.mixins.link};
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: var(--tab-height);
-  padding: 0 20px 2px;
-  border-left: 2px solid var(--lightest-navy);
-  background-color: transparent;
-  color: ${({ $isActive }) => ($isActive ? 'var(--green)' : 'var(--slate)')};
-  font-family: var(--font-mono);
-  font-size: var(--fz-xs);
-  text-align: left;
-  white-space: nowrap;
-
-  @media (max-width: 768px) {
-    padding: 0 15px 2px;
-  }
-  @media (max-width: 600px) {
-    ${({ theme }) => theme.mixins.flexCenter};
-    min-width: 120px;
-    padding: 0 15px;
-    border-left: 0;
-    border-bottom: 2px solid var(--lightest-navy);
-    text-align: center;
-  }
-
-  &:hover,
-  &:focus {
-    background-color: var(--light-navy);
-  }
-`;
-
-const StyledHighlight = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 10;
-  width: 2px;
-  height: var(--tab-height);
-  border-radius: var(--border-radius);
-  background: var(--green);
-  transform: translateY(calc(${({ $activeTabId }) => $activeTabId} * var(--tab-height)));
-  transition: transform 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-  transition-delay: 0.1s;
-
-  @media (max-width: 600px) {
-    top: auto;
-    bottom: 0;
-    width: 100%;
-    max-width: var(--tab-width);
-    height: 2px;
-    margin-left: 50px;
-    transform: translateX(calc(${({ $activeTabId }) => $activeTabId} * var(--tab-width)));
-  }
-  @media (max-width: 480px) {
-    margin-left: 25px;
-  }
-`;
-
-const StyledTabPanels = styled.div`
-  position: relative;
-  width: 100%;
-  margin-left: 20px;
-
-  @media (max-width: 600px) {
-    margin-left: 0;
-  }
-`;
-
-const StyledTabPanel = styled.div`
-  width: 100%;
-  height: auto;
-  padding: 10px 5px;
-
-  ul {
-    ${({ theme }) => theme.mixins.fancyList};
-  }
-
-  h3 {
-    margin-bottom: 2px;
-    font-size: var(--fz-xxl);
-    font-weight: 500;
-    line-height: 1.3;
-
-    .company {
-      color: var(--green);
-    }
-  }
-
-  .range {
-    margin-bottom: 25px;
-    color: var(--light-slate);
-    font-family: var(--font-mono);
-    font-size: var(--fz-xs);
-  }
-`;
 
 const Jobs = () => {
   const data = useStaticQuery(graphql`
@@ -244,33 +87,50 @@ const Jobs = () => {
   };
 
   return (
-    <StyledJobsSection id="jobs" ref={revealContainer}>
+    <section id="jobs" ref={revealContainer} className="max-w-700">
       <h2 className="numbered-heading">Where I’ve Worked</h2>
 
-      <div className="inner">
-        <StyledTabList role="tablist" aria-label="Job tabs" onKeyDown={e => onKeyDown(e)}>
+      {/* The min height keeps the section from jumping between tabs of different lengths */}
+      <div className="flex max-sm:block min-[700px]:min-h-340">
+        {/* On small screens the tabs become a horizontal strip that bleeds to the screen edges */}
+        {/* Focus goes to the tabs, not the tablist (WAI-ARIA tabs pattern). The rule could not
+            see this element while it was a styled.div. */}
+        {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus */}
+        <div
+          role="tablist"
+          aria-label="Job tabs"
+          onKeyDown={e => onKeyDown(e)}
+          className="relative z-3 m-0 w-max list-none p-0 max-sm:mb-30 max-sm:-ml-50 max-sm:flex max-sm:w-[calc(100%+100px)] max-sm:overflow-x-auto max-sm:pl-50 max-xs:-ml-25 max-xs:w-[calc(100%+50px)] max-xs:pl-25">
           {jobsData &&
             jobsData.map(({ node }, i) => {
               const { company } = node.frontmatter;
               return (
-                <StyledTabButton
+                <button
                   key={i}
-                  $isActive={activeTabId === i}
                   onClick={() => setActiveTabId(i)}
                   ref={el => (tabs.current[i] = el)}
                   id={`tab-${i}`}
                   role="tab"
                   tabIndex={activeTabId === i ? '0' : '-1'}
                   aria-selected={activeTabId === i ? true : false}
-                  aria-controls={`panel-${i}`}>
+                  aria-controls={`panel-${i}`}
+                  className={clsx(
+                    'relative flex h-(--tab-height) w-full items-center border-l-2 border-lightest-navy bg-transparent px-20 pt-0 pb-2 text-left font-mono text-xs whitespace-nowrap no-underline transition-all hover:bg-light-navy hover:text-green focus:bg-light-navy focus-visible:text-green focus-visible:outline-0 max-md:px-15 max-sm:min-w-120 max-sm:justify-center max-sm:border-b-2 max-sm:border-l-0 max-sm:pb-0 max-sm:text-center',
+                    activeTabId === i ? 'text-green' : 'text-slate',
+                  )}>
                   <span>{company}</span>
-                </StyledTabButton>
+                </button>
               );
             })}
-          <StyledHighlight $activeTabId={activeTabId} />
-        </StyledTabList>
 
-        <StyledTabPanels>
+          {/* Marks the active tab: a vertical bar beside it, or a line under it on small screens */}
+          <div
+            style={{ '--active-tab': activeTabId }}
+            className="absolute top-0 left-0 z-10 h-(--tab-height) w-2 translate-y-[calc(var(--active-tab)*var(--tab-height))] rounded bg-green transition-transform delay-100 max-sm:top-auto max-sm:bottom-0 max-sm:ml-50 max-sm:h-2 max-sm:w-full max-sm:max-w-(--tab-width) max-sm:translate-x-[calc(var(--active-tab)*var(--tab-width))] max-sm:translate-y-0 max-xs:ml-25"
+          />
+        </div>
+
+        <div className="relative ml-20 w-full max-sm:ml-0">
           {jobsData &&
             jobsData.map(({ node }, i) => {
               const { frontmatter, html } = node;
@@ -283,17 +143,18 @@ const Jobs = () => {
                   in={activeTabId === i}
                   timeout={250}
                   classNames="fade">
-                  <StyledTabPanel
+                  <div
                     ref={panelRefs.current[i]}
                     id={`panel-${i}`}
                     role="tabpanel"
                     tabIndex={activeTabId === i ? '0' : '-1'}
                     aria-labelledby={`tab-${i}`}
                     aria-hidden={activeTabId !== i}
-                    hidden={activeTabId !== i}>
-                    <h3>
+                    hidden={activeTabId !== i}
+                    className="h-auto w-full px-5 py-10 [&_ul]:fancy-list">
+                    <h3 className="mb-2 text-xxl leading-[1.3] font-medium">
                       <span>{title}</span>
-                      <span className="company">
+                      <span className="text-green">
                         &nbsp;@&nbsp;
                         <a href={url} className="inline-link">
                           {company}
@@ -301,16 +162,16 @@ const Jobs = () => {
                       </span>
                     </h3>
 
-                    <p className="range">{range}</p>
+                    <p className="mb-25 font-mono text-xs text-light-slate">{range}</p>
 
                     <div dangerouslySetInnerHTML={{ __html: html }} />
-                  </StyledTabPanel>
+                  </div>
                 </CSSTransition>
               );
             })}
-        </StyledTabPanels>
+        </div>
       </div>
-    </StyledJobsSection>
+    </section>
   );
 };
 
