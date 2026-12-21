@@ -1,14 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import styled, { StyleSheetManager, ThemeProvider } from 'styled-components';
+import { StyleSheetManager, ThemeProvider } from 'styled-components';
 import { Loader, Nav, Social, Email, Footer } from '@components';
 import { theme } from '@styles';
-
-const StyledContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-`;
 
 const Layout = ({ children, location }) => {
   const isHome = location.pathname === '/';
@@ -59,7 +53,7 @@ const Layout = ({ children, location }) => {
             {isLoading && isHome ? (
               <Loader finishLoading={() => setIsLoading(false)} />
             ) : (
-              <StyledContent>
+              <div className="flex min-h-screen flex-col">
                 <Nav isHome={isHome} />
                 <Social isHome={isHome} />
                 <Email isHome={isHome} />
@@ -68,7 +62,7 @@ const Layout = ({ children, location }) => {
                   {children}
                   <Footer />
                 </div>
-              </StyledContent>
+              </div>
             )}
           </ThemeProvider>
         </StyleSheetManager>
