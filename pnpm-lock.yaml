@@ -186,7 +186,7 @@ overrides:
   '@parcel/reporter-dev-server': '-'
   cookie: ^0.7.2
   css-what: ^8.1.0
-  decode-uri-component: 0.5.0
+  decode-uri-component: ^0.5.1
   file-type: ^21.3.1
   immutable: ^3.8.4
   lodash: ^4.18.1
@@ -3177,8 +3177,8 @@ packages:
     resolution: {integrity: sha512-z2S+W9X73hAUUki+N+9Za2lBlun89zigOyGrsax+KUQ6wKW4ZoWpEYBkGhQjwAjjDCkWxhY0VKEhk8wzY7F5cA==}
     engines: {node: '>=0.10.0'}
 
-  decode-uri-component@0.5.0:
-    resolution: {integrity: sha512-1BiQVoK8C9gUbQU6NzAtO/tkz2qOFpEObMWpcFvhx4fYnj4Oc5yzaJN/LD36ihkVUdXyh5ZekzX+yM+ty/SrPg==}
+  decode-uri-component@0.5.1:
+    resolution: {integrity: sha512-vWHQkXgg2cE3BB4rR0c+PYw9BCQzLoNIRMI7AunIkZst74tw/vpPp7VLoYtsR/cy1f55g3XDWUslfeCZjiZJyA==}
     engines: {node: '>=14.16'}
 
   decompress-response@6.0.0:
@@ -10680,7 +10680,7 @@ snapshots:
 
   decamelize@1.2.0: {}
 
-  decode-uri-component@0.5.0: {}
+  decode-uri-component@0.5.1: {}
 
   decompress-response@6.0.0:
     dependencies:
@@ -14244,12 +14244,12 @@ snapshots:
 
   query-string@6.0.0(patch_hash=d548a4d5dafca222c56cacbb2676eae69ae33cf8ac20d21c3dcade78cf4e38e2):
     dependencies:
-      decode-uri-component: 0.5.0
+      decode-uri-component: 0.5.1
       strict-uri-encode: 2.0.0
 
   query-string@6.14.1(patch_hash=3d9c744e56c5865308af313815336995553f90d767c729b6a824d9e15edf55f0):
     dependencies:
-      decode-uri-component: 0.5.0
+      decode-uri-component: 0.5.1
       filter-obj: 1.1.0
       split-on-first: 1.1.0
       strict-uri-encode: 2.0.0
