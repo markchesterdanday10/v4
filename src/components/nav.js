@@ -2,153 +2,16 @@ import React, { createRef, useState, useEffect, useRef } from 'react';
 import { Link } from 'gatsby';
 import PropTypes from 'prop-types';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
-import styled, { css } from 'styled-components';
+import clsx from 'clsx';
 import { navLinks } from '@config';
 import { loaderDelay } from '@utils';
 import { useScrollDirection, usePrefersReducedMotion } from '@hooks';
 import { Menu } from '@components';
 import { IconLogo, IconHex } from '@components/icons';
 
-const StyledHeader = styled.header`
-  ${({ theme }) => theme.mixins.flexBetween};
-  position: fixed;
-  top: 0;
-  z-index: 11;
-  padding: 0px 50px;
-  width: 100%;
-  height: var(--nav-height);
-  background-color: rgba(10, 25, 47, 0.85);
-  filter: none !important;
-  pointer-events: auto !important;
-  user-select: auto !important;
-  backdrop-filter: blur(10px);
-  transition: var(--transition);
-
-  @media (max-width: 1080px) {
-    padding: 0 40px;
-  }
-  @media (max-width: 768px) {
-    padding: 0 25px;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    ${props =>
-      props.$scrollDirection === 'up' &&
-      !props.$scrolledToTop &&
-      css`
-        height: var(--nav-scroll-height);
-        transform: translateY(0px);
-        background-color: rgba(10, 25, 47, 0.85);
-        box-shadow: 0 10px 30px -10px var(--navy-shadow);
-      `};
-
-    ${props =>
-      props.$scrollDirection === 'down' &&
-      !props.$scrolledToTop &&
-      css`
-        height: var(--nav-scroll-height);
-        transform: translateY(calc(var(--nav-scroll-height) * -1));
-        box-shadow: 0 10px 30px -10px var(--navy-shadow);
-      `};
-  }
-`;
-
-const StyledNav = styled.nav`
-  ${({ theme }) => theme.mixins.flexBetween};
-  position: relative;
-  width: 100%;
-  color: var(--lightest-slate);
-  font-family: var(--font-mono);
-  counter-reset: item 0;
-  z-index: 12;
-
-  .logo {
-    ${({ theme }) => theme.mixins.flexCenter};
-
-    a {
-      color: var(--green);
-      width: 42px;
-      height: 42px;
-      position: relative;
-      z-index: 1;
-
-      .hex-container {
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: -1;
-        @media (prefers-reduced-motion: no-preference) {
-          transition: var(--transition);
-        }
-      }
-
-      .logo-container {
-        position: relative;
-        z-index: 1;
-        svg {
-          fill: none;
-          user-select: none;
-          @media (prefers-reduced-motion: no-preference) {
-            transition: var(--transition);
-          }
-          polygon {
-            fill: var(--navy);
-          }
-        }
-      }
-
-      &:hover,
-      &:focus {
-        outline: 0;
-        transform: translate(-4px, -4px);
-        .hex-container {
-          transform: translate(4px, 3px);
-        }
-      }
-    }
-  }
-`;
-
-const StyledLinks = styled.div`
-  display: flex;
-  align-items: center;
-
-  @media (max-width: 768px) {
-    display: none;
-  }
-
-  ol {
-    ${({ theme }) => theme.mixins.flexBetween};
-    padding: 0;
-    margin: 0;
-    list-style: none;
-
-    li {
-      margin: 0 5px;
-      position: relative;
-      counter-increment: item 1;
-      font-size: var(--fz-xs);
-
-      a {
-        padding: 10px;
-
-        &:before {
-          content: '0' counter(item) '.';
-          margin-right: 5px;
-          color: var(--green);
-          font-size: var(--fz-xxs);
-          text-align: right;
-        }
-      }
-    }
-  }
-
-  .resume-button {
-    ${({ theme }) => theme.mixins.smallButton};
-    margin-left: 15px;
-    font-size: var(--fz-xs);
-  }
-`;
+// Numbered by the `item` counter that the <nav> resets
+const navLinkClass =
+  "p-10 before:mr-5 before:text-right before:text-xxs before:text-green before:content-['0'_counter(item)_'.']";
 
 const Nav = ({ isHome }) => {
   const [isMounted, setIsMounted] = useState(!isHome);
@@ -181,60 +44,80 @@ const Nav = ({ isHome }) => {
   const fadeClass = isHome ? 'fade' : '';
   const fadeDownClass = isHome ? 'fadedown' : '';
 
+  // Once scrolled, the header shrinks; scrolling down also slides it out of view
+  const scrolled = (scrollDirection === 'up' || scrollDirection === 'down') && !scrolledToTop;
+  const hidden = scrollDirection === 'down' && !scrolledToTop;
+
   // DOM refs for CSSTransition (React 19 removed findDOMNode)
   const logoRef = useRef(null);
   const navLinkRefs = useRef(navLinks.map(() => createRef()));
   const resumeRef = useRef(null);
   const menuRef = useRef(null);
 
+  // On hover the logo lifts off the hexagon behind it
+  const logoClass =
+    'group relative z-1 size-42 text-green hover:-translate-4 hover:outline-none focus:-translate-4 focus:outline-none';
+  const logoContent = (
+    <>
+      <div className="absolute top-0 left-0 -z-1 group-hover:translate-x-4 group-hover:translate-y-3 group-focus:translate-x-4 group-focus:translate-y-3 motion-safe:transition-all">
+        <IconHex />
+      </div>
+      <div className="relative z-1 [&_polygon]:fill-navy [&_svg]:fill-none [&_svg]:select-none motion-safe:[&_svg]:transition-all">
+        <IconLogo />
+      </div>
+    </>
+  );
+
   const Logo = (
-    <div className="logo" tabIndex="-1" ref={logoRef}>
+    <div className="flex items-center justify-center" tabIndex="-1" ref={logoRef}>
       {isHome ? (
-        <a href="/" aria-label="home">
-          <div className="hex-container">
-            <IconHex />
-          </div>
-          <div className="logo-container">
-            <IconLogo />
-          </div>
+        <a href="/" aria-label="home" className={logoClass}>
+          {logoContent}
         </a>
       ) : (
-        <Link to="/" aria-label="home">
-          <div className="hex-container">
-            <IconHex />
-          </div>
-          <div className="logo-container">
-            <IconLogo />
-          </div>
+        <Link to="/" aria-label="home" className={logoClass}>
+          {logoContent}
         </Link>
       )}
     </div>
   );
 
   const ResumeLink = (
-    <a className="resume-button" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+    <a className="ml-15 btn-sm" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
       Resume
     </a>
   );
 
+  const linksClass = 'flex items-center max-md:hidden';
+  const linkListClass = 'm-0 flex list-none items-center justify-between p-0';
+  const linkItemClass = 'relative mx-5 text-xs [counter-increment:item_1]';
+
   return (
-    <StyledHeader $scrollDirection={scrollDirection} $scrolledToTop={scrolledToTop}>
-      <StyledNav>
+    <header
+      className={clsx(
+        'pointer-events-auto! fixed top-0 z-11 flex h-(--nav-height) w-full items-center justify-between bg-navy/85 px-50 filter-none! backdrop-blur-[10px] transition-all select-auto! max-lg:px-40 max-md:px-25',
+        scrolled &&
+          'motion-safe:h-(--nav-scroll-height) motion-safe:shadow-[0_10px_30px_-10px_var(--color-navy-shadow)]',
+        hidden && 'motion-safe:-translate-y-(--nav-scroll-height)',
+      )}>
+      <nav className="relative z-12 flex w-full items-center justify-between font-mono text-lightest-slate [counter-reset:item_0]">
         {prefersReducedMotion ? (
           <>
             {Logo}
 
-            <StyledLinks>
-              <ol>
+            <div className={linksClass}>
+              <ol className={linkListClass}>
                 {navLinks &&
                   navLinks.map(({ url, name }, i) => (
-                    <li key={i}>
-                      <Link to={url}>{name}</Link>
+                    <li key={i} className={linkItemClass}>
+                      <Link to={url} className={navLinkClass}>
+                        {name}
+                      </Link>
                     </li>
                   ))}
               </ol>
               <div>{ResumeLink}</div>
-            </StyledLinks>
+            </div>
 
             <Menu />
           </>
@@ -248,8 +131,8 @@ const Nav = ({ isHome }) => {
               )}
             </TransitionGroup>
 
-            <StyledLinks>
-              <ol>
+            <div className={linksClass}>
+              <ol className={linkListClass}>
                 <TransitionGroup component={null}>
                   {isMounted &&
                     navLinks &&
@@ -262,8 +145,11 @@ const Nav = ({ isHome }) => {
                         <li
                           key={i}
                           ref={navLinkRefs.current[i]}
+                          className={linkItemClass}
                           style={{ transitionDelay: `${isHome ? i * 100 : 0}ms` }}>
-                          <Link to={url}>{name}</Link>
+                          <Link to={url} className={navLinkClass}>
+                            {name}
+                          </Link>
                         </li>
                       </CSSTransition>
                     ))}
@@ -281,7 +167,7 @@ const Nav = ({ isHome }) => {
                   </CSSTransition>
                 )}
               </TransitionGroup>
-            </StyledLinks>
+            </div>
 
             <TransitionGroup component={null}>
               {isMounted && (
@@ -292,8 +178,8 @@ const Nav = ({ isHome }) => {
             </TransitionGroup>
           </>
         )}
-      </StyledNav>
-    </StyledHeader>
+      </nav>
+    </header>
   );
 };
 
