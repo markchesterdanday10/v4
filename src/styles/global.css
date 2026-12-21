@@ -12,6 +12,7 @@
 
 @import './fonts.css';
 @import './transitions.css';
+@import './prism.css';
 
 /* Design tokens. Each namespace below generates utilities, e.g. `bg-navy`, `text-xxl`, `max-md:` */
 @theme {
