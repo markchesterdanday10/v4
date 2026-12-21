@@ -12,7 +12,6 @@ module.exports = {
   // Modern JSX transform (React 19 warns about the classic React.createElement one)
   jsxRuntime: 'automatic',
   plugins: [
-    `gatsby-plugin-styled-components`,
     `gatsby-plugin-postcss`,
     `gatsby-plugin-image`,
     `gatsby-plugin-sharp`,
