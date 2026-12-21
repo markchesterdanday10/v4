@@ -1,11 +1,8 @@
 import { createGlobalStyle } from 'styled-components';
-import fonts from './fonts';
 import TransitionStyles from './TransitionStyles';
 import PrismStyles from './PrismStyles';
 
 const GlobalStyle = createGlobalStyle`
-  ${fonts};
-
   html {
     box-sizing: border-box;
     width: 100%;

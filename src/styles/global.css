@@ -10,6 +10,8 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
 
+@import './fonts.css';
+
 /* Design tokens. Each namespace below generates utilities, e.g. `bg-navy`, `text-xxl`, `max-md:` */
 @theme {
   /* Only the site palette: no Tailwind default colors */
