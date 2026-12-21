@@ -147,3 +147,142 @@
     }
   }
 }
+
+/* Shared page elements */
+
+@utility big-heading {
+  margin: 0;
+  font-size: clamp(40px, 8vw, 80px);
+}
+
+@utility medium-heading {
+  margin: 0;
+  font-size: clamp(40px, 8vw, 60px);
+}
+
+/* Section heading numbered by a CSS counter (`counter-reset: section` on the parent) */
+@utility numbered-heading {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin: 10px 0 40px;
+  width: 100%;
+  font-size: clamp(26px, 5vw, var(--text-heading));
+  white-space: nowrap;
+
+  &::before {
+    position: relative;
+    bottom: 4px;
+    counter-increment: section;
+    content: '0' counter(section) '.';
+    margin-right: 10px;
+    color: var(--color-green);
+    font-family: var(--font-mono);
+    font-size: clamp(var(--text-md), 3vw, var(--text-xl));
+    font-weight: 400;
+
+    @variant max-xs {
+      margin-bottom: -3px;
+      margin-right: 5px;
+    }
+  }
+
+  &::after {
+    content: '';
+    display: block;
+    position: relative;
+    top: -5px;
+    width: 300px;
+    height: 1px;
+    margin-left: 20px;
+    background-color: var(--color-lightest-navy);
+
+    @variant max-lg {
+      width: 200px;
+    }
+    @variant max-md {
+      width: 100%;
+    }
+    @variant max-sm {
+      margin-left: 10px;
+    }
+  }
+}
+
+@utility overline-text {
+  color: var(--color-green);
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  font-weight: 400;
+}
+
+@utility subtitle {
+  color: var(--color-green);
+  margin: 0 0 20px 0;
+  font-size: var(--text-md);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  line-height: 1.5;
+
+  @variant max-lg {
+    font-size: var(--text-sm);
+  }
+  @variant max-md {
+    font-size: var(--text-xs);
+  }
+
+  & a {
+    @apply inline-link;
+    line-height: 1.5;
+  }
+}
+
+/* "← All memories" link above Pensieve pages; the arrow is a `.arrow` span */
+@utility breadcrumb {
+  display: flex;
+  align-items: center;
+  margin-bottom: 50px;
+  color: var(--color-green);
+
+  & .arrow {
+    display: block;
+    margin-right: 10px;
+    padding-top: 4px;
+  }
+
+  & a {
+    @apply inline-link;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Visually hidden until focused */
+@utility skip-to-content {
+  @apply btn;
+  position: absolute;
+  top: auto;
+  left: -999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: -99;
+
+  &:hover,
+  &:focus {
+    background-color: var(--color-green);
+    color: var(--color-navy);
+    top: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+    overflow: auto;
+    z-index: 99;
+    box-shadow: none;
+    transform: none;
+  }
+}

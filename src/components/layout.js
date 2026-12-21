@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import styled, { StyleSheetManager, ThemeProvider } from 'styled-components';
 import { Loader, Nav, Social, Email, Footer } from '@components';
-import { GlobalStyle, theme } from '@styles';
+import { theme } from '@styles';
 
 const StyledContent = styled.div`
   display: flex;
@@ -52,8 +52,6 @@ const Layout = ({ children, location }) => {
         {/* styled-components v6 no longer adds vendor prefixes by default */}
         <StyleSheetManager enableVendorPrefixes>
           <ThemeProvider theme={theme}>
-            <GlobalStyle />
-
             <a className="skip-to-content" href="#content">
               Skip to Content
             </a>
