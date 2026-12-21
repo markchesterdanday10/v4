@@ -76,5 +76,8 @@
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1"
+  },
+  "resolutions": {
+    "cookie": "^0.7.2"
   }
 }
