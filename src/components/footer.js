@@ -1,71 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import styled from 'styled-components';
 import { Icon } from '@components/icons';
 import { socialMedia } from '@config';
-
-const StyledFooter = styled.footer`
-  ${({ theme }) => theme.mixins.flexCenter};
-  flex-direction: column;
-  height: auto;
-  min-height: 70px;
-  padding: 15px;
-  text-align: center;
-`;
-
-const StyledSocialLinks = styled.div`
-  display: none;
-
-  @media (max-width: 768px) {
-    display: block;
-    width: 100%;
-    max-width: 270px;
-    margin: 0 auto 10px;
-    color: var(--light-slate);
-  }
-
-  ul {
-    ${({ theme }) => theme.mixins.flexBetween};
-    padding: 0;
-    margin: 0;
-    list-style: none;
-
-    a {
-      padding: 10px;
-      svg {
-        width: 20px;
-        height: 20px;
-      }
-    }
-  }
-`;
-
-const StyledCredit = styled.div`
-  color: var(--light-slate);
-  font-family: var(--font-mono);
-  font-size: var(--fz-xxs);
-  line-height: 1;
-
-  a {
-    padding: 10px;
-  }
-
-  .github-stats {
-    margin-top: 10px;
-
-    & > span {
-      display: inline-flex;
-      align-items: center;
-      margin: 0 7px;
-    }
-    svg {
-      display: inline-block;
-      margin-right: 5px;
-      width: 14px;
-      height: 14px;
-    }
-  }
-`;
 
 const Footer = () => {
   const [githubInfo, setGitHubInfo] = useState({
@@ -90,39 +26,40 @@ const Footer = () => {
   }, []);
 
   return (
-    <StyledFooter>
-      <StyledSocialLinks>
-        <ul>
+    <footer className="flex min-h-70 flex-col items-center justify-center p-15 text-center">
+      {/* On wider screens the side rails show these links */}
+      <div className="mx-auto mb-10 hidden w-full max-w-270 text-light-slate max-md:block">
+        <ul className="m-0 flex list-none items-center justify-between p-0">
           {socialMedia &&
             socialMedia.map(({ name, url }, i) => (
               <li key={i}>
-                <a href={url} aria-label={name}>
+                <a href={url} aria-label={name} className="p-10 [&_svg]:size-20">
                   <Icon name={name} />
                 </a>
               </li>
             ))}
         </ul>
-      </StyledSocialLinks>
+      </div>
 
-      <StyledCredit>
-        <a href="https://github.com/bchiang7/v4">
+      <div className="font-mono text-xxs leading-none text-light-slate">
+        <a href="https://github.com/bchiang7/v4" className="p-10">
           <div>Designed &amp; Built by Brittany Chiang</div>
 
           {githubInfo.stars && githubInfo.forks && (
-            <div className="github-stats">
-              <span>
+            <div className="mt-10 [&_svg]:mr-5 [&_svg]:inline-block [&_svg]:size-14">
+              <span className="mx-7 inline-flex items-center">
                 <Icon name="Star" />
                 <span>{githubInfo.stars.toLocaleString()}</span>
               </span>
-              <span>
+              <span className="mx-7 inline-flex items-center">
                 <Icon name="Fork" />
                 <span>{githubInfo.forks.toLocaleString()}</span>
               </span>
             </div>
           )}
         </a>
-      </StyledCredit>
-    </StyledFooter>
+      </div>
+    </footer>
   );
 };
 
