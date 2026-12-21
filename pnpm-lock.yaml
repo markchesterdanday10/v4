@@ -183,6 +183,7 @@ settings:
 
 overrides:
   '@graphql-tools/utils': ^12.0.1
+  '@parcel/reporter-dev-server': '-'
   cookie: ^0.7.2
   css-what: ^8.1.0
   immutable: ^3.8.4
@@ -194,6 +195,9 @@ overrides:
   uuid: ^11.1.1
   webpack: ^5.104.1
   webpack-dev-middleware: ^7.4.6
+
+patchedDependencies:
+  gatsby-parcel-config@1.16.0: 820aeb439c9e3ee6fdb298c96125c562c170427fe062362874e54ae60c2e2a27
 
 importers:
 
@@ -1713,10 +1717,6 @@ packages:
   '@parcel/plugin@2.8.3':
     resolution: {integrity: sha512-jZ6mnsS4D9X9GaNnvrixDQwlUQJCohDX2hGyM0U0bY2NWU8Km97SjtoCpWjq+XBCx/gpC4g58+fk9VQeZq2vlw==}
     engines: {node: '>= 12.0.0'}
-
-  '@parcel/reporter-dev-server@2.8.3':
-    resolution: {integrity: sha512-Y8C8hzgzTd13IoWTj+COYXEyCkXfmVJs3//GDBsH22pbtSFMuzAZd+8J9qsCo0EWpiDow7V9f1LischvEh3FbQ==}
-    engines: {node: '>= 12.0.0', parcel: ^2.8.3}
 
   '@parcel/resolver-default@2.8.3':
     resolution: {integrity: sha512-k0B5M/PJ+3rFbNj4xZSBr6d6HVIe6DH/P3dClLcgBYSXAvElNDfXgtIimbjCyItFkW9/BfcgOVKEEIZOeySH/A==}
@@ -9077,13 +9077,6 @@ snapshots:
     transitivePeerDependencies:
       - '@parcel/core'
 
-  '@parcel/reporter-dev-server@2.8.3(@parcel/core@2.8.3)':
-    dependencies:
-      '@parcel/plugin': 2.8.3(@parcel/core@2.8.3)
-      '@parcel/utils': 2.8.3
-    transitivePeerDependencies:
-      - '@parcel/core'
-
   '@parcel/resolver-default@2.8.3(@parcel/core@2.8.3)':
     dependencies:
       '@parcel/core': 2.8.3
@@ -11795,7 +11788,7 @@ snapshots:
       lodash: 4.18.1
       micromatch: 4.0.8
 
-  gatsby-parcel-config@1.16.0(@parcel/core@2.8.3):
+  gatsby-parcel-config@1.16.0(patch_hash=820aeb439c9e3ee6fdb298c96125c562c170427fe062362874e54ae60c2e2a27)(@parcel/core@2.8.3):
     dependencies:
       '@gatsbyjs/parcel-namer-relative-to-cwd': 2.16.0(@parcel/core@2.8.3)
       '@parcel/bundler-default': 2.8.3(@parcel/core@2.8.3)
@@ -11805,7 +11798,6 @@ snapshots:
       '@parcel/optimizer-terser': 2.8.3(@parcel/core@2.8.3)
       '@parcel/packager-js': 2.8.3(@parcel/core@2.8.3)
       '@parcel/packager-raw': 2.8.3(@parcel/core@2.8.3)
-      '@parcel/reporter-dev-server': 2.8.3(@parcel/core@2.8.3)
       '@parcel/resolver-default': 2.8.3(@parcel/core@2.8.3)
       '@parcel/runtime-js': 2.8.3(@parcel/core@2.8.3)
       '@parcel/transformer-js': 2.8.3(@parcel/core@2.8.3)
@@ -12190,7 +12182,7 @@ snapshots:
       gatsby-legacy-polyfills: 3.16.0
       gatsby-link: 5.16.0(@gatsbyjs/reach-router@2.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       gatsby-page-utils: 3.16.0
-      gatsby-parcel-config: 1.16.0(@parcel/core@2.8.3)
+      gatsby-parcel-config: 1.16.0(patch_hash=820aeb439c9e3ee6fdb298c96125c562c170427fe062362874e54ae60c2e2a27)(@parcel/core@2.8.3)
       gatsby-plugin-page-creator: 5.16.0(@types/node@26.6.12)(gatsby@5.16.1(@types/node@26.6.12)(babel-eslint@10.1.0(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@4.2.0)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.6(@types/node@26.6.12))(supports-color@8.1.1)(svgo@2.8.4)(type-fest@0.21.3)(typescript@7.1.2))(graphql@16.15.0)(supports-color@8.1.1)
       gatsby-plugin-typescript: 5.16.0(gatsby@5.16.1(@types/node@26.6.12)(babel-eslint@10.1.0(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@4.2.0)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.6(@types/node@26.6.12))(supports-color@8.1.1)(svgo@2.8.4)(type-fest@0.21.3)(typescript@7.1.2))(supports-color@8.1.1)
       gatsby-plugin-utils: 4.16.0(@types/node@26.6.12)(gatsby@5.16.1(@types/node@26.6.12)(babel-eslint@10.1.0(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1))(cssnano@5.1.15(postcss@8.5.35))(csso@4.2.0)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.6(@types/node@26.6.12))(supports-color@8.1.1)(svgo@2.8.4)(type-fest@0.21.3)(typescript@7.1.2))(graphql@16.15.0)
