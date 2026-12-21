@@ -1,0 +1,14 @@
+diff --git a/index.js b/index.js
+index c47d1363219426bb229513c078e5ec8d4795b22f..6386c470f526ddf52daac8c7dd1abd74b846e302 100644
+--- a/index.js
++++ b/index.js
+@@ -1,6 +1,8 @@
+ 'use strict';
+ const strictUriEncode = require('strict-uri-encode');
+-const decodeComponent = require('decode-uri-component');
++// decode-uri-component >=0.4 is ESM-only: require() returns its namespace.
++const decodeUriComponent = require('decode-uri-component');
++const decodeComponent = decodeUriComponent.default || decodeUriComponent;
+ 
+ function encoderForArrayFormat(options) {
+ 	switch (options.arrayFormat) {

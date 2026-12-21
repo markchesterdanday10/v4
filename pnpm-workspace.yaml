@@ -13,6 +13,7 @@ overrides:
   '@parcel/reporter-dev-server': '-'
   cookie: ^0.7.2
   css-what: ^8.1.0
+  decode-uri-component: 0.5.0
   file-type: ^21.3.1
   immutable: ^3.8.4
   lodash: ^4.18.1
@@ -27,3 +28,5 @@ patchedDependencies:
   gatsby-core-utils@4.16.0: patches/gatsby-core-utils@4.16.0.patch
   gatsby-parcel-config@1.16.0: patches/gatsby-parcel-config@1.16.0.patch
   gatsby-source-filesystem@5.16.0: patches/gatsby-source-filesystem@5.16.0.patch
+  query-string@6.0.0: patches/query-string@6.0.0.patch
+  query-string@6.14.1: patches/query-string@6.14.1.patch
