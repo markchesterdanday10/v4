@@ -11,6 +11,7 @@
 @import 'tailwindcss/utilities.css' layer(utilities);
 
 @import './fonts.css';
+@import './transitions.css';
 
 /* Design tokens. Each namespace below generates utilities, e.g. `bg-navy`, `text-xxl`, `max-md:` */
 @theme {
