@@ -1,159 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'gatsby';
 import PropTypes from 'prop-types';
-import styled from 'styled-components';
+import clsx from 'clsx';
 import { navLinks } from '@config';
 import { KEY_CODES } from '@utils';
 import { useOnClickOutside } from '@hooks';
-
-const StyledMenu = styled.div`
-  display: none;
-
-  @media (max-width: 768px) {
-    display: block;
-  }
-`;
-
-const StyledHamburgerButton = styled.button`
-  display: none;
-
-  @media (max-width: 768px) {
-    ${({ theme }) => theme.mixins.flexCenter};
-    position: relative;
-    z-index: 10;
-    margin-right: -15px;
-    padding: 15px;
-    border: 0;
-    background-color: transparent;
-    color: inherit;
-    text-transform: none;
-    transition-timing-function: linear;
-    transition-duration: 0.15s;
-    transition-property: opacity, filter;
-  }
-
-  .ham-box {
-    display: inline-block;
-    position: relative;
-    width: var(--hamburger-width);
-    height: 24px;
-  }
-
-  .ham-box-inner {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    width: var(--hamburger-width);
-    height: 2px;
-    border-radius: var(--border-radius);
-    background-color: var(--green);
-    transition-duration: 0.22s;
-    transition-property: transform;
-    transition-delay: ${props => (props.$menuOpen ? `0.12s` : `0s`)};
-    transform: rotate(${props => (props.$menuOpen ? `225deg` : `0deg`)});
-    transition-timing-function: cubic-bezier(
-      ${props => (props.$menuOpen ? `0.215, 0.61, 0.355, 1` : `0.55, 0.055, 0.675, 0.19`)}
-    );
-    &:before,
-    &:after {
-      content: '';
-      display: block;
-      position: absolute;
-      left: auto;
-      right: 0;
-      width: var(--hamburger-width);
-      height: 2px;
-      border-radius: 4px;
-      background-color: var(--green);
-      transition-timing-function: ease;
-      transition-duration: 0.15s;
-      transition-property: transform;
-    }
-    &:before {
-      width: ${props => (props.$menuOpen ? `100%` : `120%`)};
-      top: ${props => (props.$menuOpen ? `0` : `-10px`)};
-      opacity: ${props => (props.$menuOpen ? 0 : 1)};
-      transition: ${({ $menuOpen }) =>
-        $menuOpen ? 'var(--ham-before-active)' : 'var(--ham-before)'};
-    }
-    &:after {
-      width: ${props => (props.$menuOpen ? `100%` : `80%`)};
-      bottom: ${props => (props.$menuOpen ? `0` : `-10px`)};
-      transform: rotate(${props => (props.$menuOpen ? `-90deg` : `0`)});
-      transition: ${({ $menuOpen }) => ($menuOpen ? 'var(--ham-after-active)' : 'var(--ham-after)')};
-    }
-  }
-`;
-
-const StyledSidebar = styled.aside`
-  display: none;
-
-  @media (max-width: 768px) {
-    ${({ theme }) => theme.mixins.flexCenter};
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    padding: 50px 10px;
-    width: min(75vw, 400px);
-    height: 100vh;
-    outline: 0;
-    background-color: var(--light-navy);
-    box-shadow: -10px 0px 30px -15px var(--navy-shadow);
-    z-index: 9;
-    transform: translateX(${props => (props.$menuOpen ? 0 : 100)}vw);
-    visibility: ${props => (props.$menuOpen ? 'visible' : 'hidden')};
-    transition: var(--transition);
-  }
-
-  nav {
-    ${({ theme }) => theme.mixins.flexBetween};
-    width: 100%;
-    flex-direction: column;
-    color: var(--lightest-slate);
-    font-family: var(--font-mono);
-    text-align: center;
-  }
-
-  ol {
-    padding: 0;
-    margin: 0;
-    list-style: none;
-    width: 100%;
-
-    li {
-      position: relative;
-      margin: 0 auto 20px;
-      counter-increment: item 1;
-      font-size: clamp(var(--fz-sm), 4vw, var(--fz-lg));
-
-      @media (max-width: 600px) {
-        margin: 0 auto 10px;
-      }
-
-      &:before {
-        content: '0' counter(item) '.';
-        display: block;
-        margin-bottom: 5px;
-        color: var(--green);
-        font-size: var(--fz-sm);
-      }
-    }
-
-    a {
-      ${({ theme }) => theme.mixins.link};
-      width: 100%;
-      padding: 3px 20px 20px;
-    }
-  }
-
-  .resume-link {
-    ${({ theme }) => theme.mixins.bigButton};
-    padding: 18px 50px;
-    margin: 10% auto 0;
-    width: max-content;
-  }
-`;
 
 // `ref` is forwarded to the root element so Nav can animate it with CSSTransition
 const Menu = ({ ref }) => {
@@ -243,25 +94,50 @@ const Menu = ({ ref }) => {
   useOnClickOutside(wrapperRef, () => setMenuOpen(false));
 
   return (
-    <StyledMenu ref={ref}>
+    <div className="hidden max-md:block" ref={ref}>
       <div ref={wrapperRef}>
-        <StyledHamburgerButton
+        <button
           onClick={toggleMenu}
-          $menuOpen={menuOpen}
           ref={buttonRef}
-          aria-label="Menu">
-          <div className="ham-box">
-            <div className="ham-box-inner" />
+          aria-label="Menu"
+          className="relative z-10 -mr-15 hidden items-center justify-center border-0 bg-transparent p-15 text-inherit normal-case transition-[opacity,filter] duration-150 ease-linear max-md:flex">
+          <div className="relative inline-block h-24 w-(--hamburger-width)">
+            {/* Three bars (the box and its ::before and ::after) that turn into an X */}
+            <div
+              className={clsx(
+                'absolute top-1/2 right-0 h-2 w-(--hamburger-width) rounded bg-green transition-transform duration-220',
+                'before:absolute before:right-0 before:left-auto before:block before:h-2 before:rounded before:bg-green',
+                'after:absolute after:right-0 after:left-auto after:block after:h-2 after:rounded after:bg-green',
+                menuOpen
+                  ? 'transform-[rotate(225deg)] delay-120 ease-[cubic-bezier(0.215,0.61,0.355,1)] before:top-0 before:w-full before:opacity-0 before:[transition:var(--ham-before-active)] after:bottom-0 after:w-full after:transform-[rotate(-90deg)] after:[transition:var(--ham-after-active)]'
+                  : 'transform-[rotate(0deg)] ease-[cubic-bezier(0.55,0.055,0.675,0.19)] before:-top-10 before:w-[120%] before:opacity-100 before:[transition:var(--ham-before)] after:-bottom-10 after:w-[80%] after:transform-[rotate(0)] after:[transition:var(--ham-after)]',
+              )}
+            />
           </div>
-        </StyledHamburgerButton>
+        </button>
 
-        <StyledSidebar $menuOpen={menuOpen} aria-hidden={!menuOpen} tabIndex={menuOpen ? 1 : -1}>
-          <nav ref={navRef}>
+        <aside
+          aria-hidden={!menuOpen}
+          // Predates the migration: styled.aside used to hide this from jsx-a11y
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+          tabIndex={menuOpen ? 1 : -1}
+          className={clsx(
+            'fixed top-0 right-0 bottom-0 z-9 hidden h-screen w-[min(75vw,400px)] items-center justify-center bg-light-navy px-10 py-50 shadow-[-10px_0px_30px_-15px_var(--color-navy-shadow)] outline-0 transition-all max-md:flex',
+            menuOpen ? 'visible translate-x-0' : 'invisible translate-x-[100vw]',
+          )}>
+          <nav
+            ref={navRef}
+            className="flex w-full flex-col items-center justify-between text-center font-mono text-lightest-slate">
             {navLinks && (
-              <ol>
+              <ol className="m-0 w-full list-none p-0">
                 {navLinks.map(({ url, name }, i) => (
-                  <li key={i}>
-                    <Link to={url} onClick={() => setMenuOpen(false)}>
+                  <li
+                    key={i}
+                    className="relative mx-auto mb-20 text-[clamp(var(--text-sm),4vw,var(--text-lg))] [counter-increment:item_1] before:mb-5 before:block before:text-sm before:text-green before:content-['0'_counter(item)_'.'] max-sm:mb-10">
+                    <Link
+                      to={url}
+                      onClick={() => setMenuOpen(false)}
+                      className="w-full px-20 pt-3 pb-20 focus-visible:outline-none">
                       {name}
                     </Link>
                   </li>
@@ -269,13 +145,13 @@ const Menu = ({ ref }) => {
               </ol>
             )}
 
-            <a href="/resume.pdf" className="resume-link">
+            <a href="/resume.pdf" className="mx-auto mt-[10%] btn-lg w-max px-50 py-18">
               Resume
             </a>
           </nav>
-        </StyledSidebar>
+        </aside>
       </div>
-    </StyledMenu>
+    </div>
   );
 };
 
