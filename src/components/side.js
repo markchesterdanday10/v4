@@ -1,28 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
-import styled from 'styled-components';
 import { loaderDelay } from '@utils';
 import { usePrefersReducedMotion } from '@hooks';
-
-const StyledSideElement = styled.div`
-  width: 40px;
-  position: fixed;
-  bottom: 0;
-  left: ${props => (props.$orientation === 'left' ? '40px' : 'auto')};
-  right: ${props => (props.$orientation === 'left' ? 'auto' : '40px')};
-  z-index: 10;
-  color: var(--light-slate);
-
-  @media (max-width: 1080px) {
-    left: ${props => (props.$orientation === 'left' ? '20px' : 'auto')};
-    right: ${props => (props.$orientation === 'left' ? 'auto' : '20px')};
-  }
-
-  @media (max-width: 768px) {
-    display: none;
-  }
-`;
 
 const Side = ({ children, isHome, orientation }) => {
   const [isMounted, setIsMounted] = useState(!isHome);
@@ -37,8 +17,10 @@ const Side = ({ children, isHome, orientation }) => {
     return () => clearTimeout(timeout);
   }, []);
 
+  const position = orientation === 'left' ? 'left-40 max-lg:left-20' : 'right-40 max-lg:right-20';
+
   return (
-    <StyledSideElement $orientation={orientation}>
+    <div className={`fixed bottom-0 z-10 w-40 text-light-slate max-md:hidden ${position}`}>
       {prefersReducedMotion ? (
         <>{children}</>
       ) : (
@@ -53,7 +35,7 @@ const Side = ({ children, isHome, orientation }) => {
           )}
         </TransitionGroup>
       )}
-    </StyledSideElement>
+    </div>
   );
 };
 
