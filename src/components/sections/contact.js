@@ -13,7 +13,7 @@ const StyledContactSection = styled.section`
     margin: 0 auto 50px;
   }
 
-  .overline {
+  .overline-text {
     display: block;
     margin-bottom: 20px;
     color: var(--green);
@@ -55,7 +55,7 @@ const Contact = () => {
 
   return (
     <StyledContactSection id="contact" ref={revealContainer}>
-      <h2 className="numbered-heading overline">What’s Next?</h2>
+      <h2 className="numbered-heading overline-text">What’s Next?</h2>
 
       <h2 className="title">Get In Touch</h2>
 

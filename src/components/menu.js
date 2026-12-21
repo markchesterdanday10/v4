@@ -235,8 +235,8 @@ const Menu = ({ ref }) => {
 
   // Blur the page behind the open menu and lock scrolling
   useEffect(() => {
-    document.body.classList.toggle('blur', menuOpen);
-    return () => document.body.classList.remove('blur');
+    document.body.classList.toggle('menu-open', menuOpen);
+    return () => document.body.classList.remove('menu-open');
   }, [menuOpen]);
 
   const wrapperRef = useRef();
