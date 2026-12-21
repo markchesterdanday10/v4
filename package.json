@@ -81,6 +81,7 @@
     "**/external-editor/tmp": "0.2.4",
     "cookie": "^0.7.2",
     "immutable": "3.8.3",
+    "path-to-regexp": "~0.1.13",
     "serialize-javascript": "7.0.3",
     "webpack": "^5.104.1"
   }
