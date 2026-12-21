@@ -69,3 +69,7 @@ Components are re-exported through barrel files (`src/components/index.js`, `src
 ## Attribution
 
 The upstream README asks forks to credit the original author (brittanychiang.com, linking back) and not to present the design as their own. Keep that credit when rebranding the site.
+
+## Security and Vulnerabilities
+
+Complete details and instructions inside ![Fixing Vulnerabilities](./fix-vulnerability.md).
