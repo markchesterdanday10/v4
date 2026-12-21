@@ -22,6 +22,9 @@
  */
 @custom-variant hover (&:hover);
 
+/* Viewports too short (or too narrow) to fit the full-height hero */
+@custom-variant short-screen (@media (max-height: 700px) and (min-width: 700px), (max-width: 360px));
+
 /* Design tokens. Each namespace below generates utilities, e.g. `bg-navy`, `text-xxl`, `max-md:` */
 @theme {
   /* Only the site palette: no Tailwind default colors */
