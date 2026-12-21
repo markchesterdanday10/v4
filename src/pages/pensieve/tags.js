@@ -2,33 +2,7 @@ import React from 'react';
 import { Link, graphql } from 'gatsby';
 import kebabCase from 'lodash/kebabCase';
 import PropTypes from 'prop-types';
-import styled from 'styled-components';
 import { Layout, Seo } from '@components';
-
-const StyledTagsContainer = styled.main`
-  max-width: 1000px;
-
-  h1 {
-    margin-bottom: 50px;
-  }
-  ul {
-    color: var(--light-slate);
-
-    li {
-      font-size: var(--fz-xxl);
-
-      a {
-        color: var(--light-slate);
-
-        .count {
-          color: var(--slate);
-          font-family: var(--font-mono);
-          font-size: var(--fz-md);
-        }
-      }
-    }
-  }
-`;
 
 const TagsPage = ({
   data: {
@@ -37,23 +11,26 @@ const TagsPage = ({
   location,
 }) => (
   <Layout location={location}>
-    <StyledTagsContainer>
+    <main className="max-w-1000">
       <span className="breadcrumb">
         <span className="arrow">&larr;</span>
         <Link to="/pensieve">All memories</Link>
       </span>
 
-      <h1>Tags</h1>
-      <ul className="fancy-list">
+      <h1 className="mb-50">Tags</h1>
+      <ul className="fancy-list text-light-slate">
         {group.map(tag => (
-          <li key={tag.fieldValue}>
-            <Link to={`/pensieve/tags/${kebabCase(tag.fieldValue)}/`} className="inline-link">
-              {tag.fieldValue} <span className="count">({tag.totalCount})</span>
+          <li key={tag.fieldValue} className="text-xxl">
+            <Link
+              to={`/pensieve/tags/${kebabCase(tag.fieldValue)}/`}
+              className="inline-link text-light-slate">
+              {tag.fieldValue}{' '}
+              <span className="font-mono text-md text-slate">({tag.totalCount})</span>
             </Link>
           </li>
         ))}
       </ul>
-    </StyledTagsContainer>
+    </main>
   </Layout>
 );
 
