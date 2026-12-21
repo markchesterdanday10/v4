@@ -78,6 +78,7 @@
     "prettier-plugin-tailwindcss": "^0.8.1"
   },
   "resolutions": {
+    "**/external-editor/tmp": "0.2.4",
     "cookie": "^0.7.2"
   }
 }
