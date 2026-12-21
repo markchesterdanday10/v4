@@ -1,117 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { StaticImage } from 'gatsby-plugin-image';
-import styled from 'styled-components';
 import { srConfig } from '@config';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
-
-const StyledAboutSection = styled.section`
-  max-width: 900px;
-
-  .inner {
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-    grid-gap: 50px;
-
-    @media (max-width: 768px) {
-      display: block;
-    }
-  }
-`;
-const StyledText = styled.div`
-  ul.skills-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 200px));
-    grid-gap: 0 10px;
-    padding: 0;
-    margin: 20px 0 0 0;
-    overflow: hidden;
-    list-style: none;
-
-    li {
-      position: relative;
-      margin-bottom: 10px;
-      padding-left: 20px;
-      font-family: var(--font-mono);
-      font-size: var(--fz-xs);
-
-      &:before {
-        content: '▹';
-        position: absolute;
-        left: 0;
-        color: var(--green);
-        font-size: var(--fz-sm);
-        line-height: 12px;
-      }
-    }
-  }
-`;
-const StyledPic = styled.div`
-  position: relative;
-  max-width: 300px;
-
-  @media (max-width: 768px) {
-    margin: 50px auto 0;
-    width: 70%;
-  }
-
-  .wrapper {
-    ${({ theme }) => theme.mixins.boxShadow};
-    display: block;
-    position: relative;
-    width: 100%;
-    border-radius: var(--border-radius);
-    background-color: var(--green);
-
-    &:hover,
-    &:focus {
-      outline: 0;
-      transform: translate(-4px, -4px);
-
-      &:after {
-        transform: translate(8px, 8px);
-      }
-
-      .img {
-        filter: none;
-        mix-blend-mode: normal;
-      }
-    }
-
-    .img {
-      position: relative;
-      border-radius: var(--border-radius);
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1);
-      transition: var(--transition);
-    }
-
-    &:before,
-    &:after {
-      content: '';
-      display: block;
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      border-radius: var(--border-radius);
-      transition: var(--transition);
-    }
-
-    &:before {
-      top: 0;
-      left: 0;
-      background-color: var(--navy);
-      mix-blend-mode: screen;
-    }
-
-    &:after {
-      border: 2px solid var(--green);
-      top: 14px;
-      left: 14px;
-      z-index: -1;
-    }
-  }
-`;
 
 const About = () => {
   const revealContainer = useRef(null);
@@ -128,11 +19,11 @@ const About = () => {
   const skills = ['JavaScript (ES6+)', 'TypeScript', 'React', 'Eleventy', 'Node.js', 'WordPress'];
 
   return (
-    <StyledAboutSection id="about" ref={revealContainer}>
+    <section id="about" ref={revealContainer} className="max-w-900">
       <h2 className="numbered-heading">About Me</h2>
 
-      <div className="inner">
-        <StyledText>
+      <div className="grid grid-cols-[3fr_2fr] gap-50 max-md:block">
+        <div>
           <div>
             <p>
               Hello! My name is Brittany and I enjoy creating things that live on the internet. My
@@ -164,15 +55,23 @@ const About = () => {
             <p>Here are a few technologies I’ve been working with recently:</p>
           </div>
 
-          <ul className="skills-list">
-            {skills && skills.map((skill, i) => <li key={i}>{skill}</li>)}
+          <ul className="mx-0 mt-20 mb-0 grid list-none grid-cols-[repeat(2,minmax(140px,200px))] gap-x-10 gap-y-0 overflow-hidden p-0">
+            {skills &&
+              skills.map((skill, i) => (
+                <li
+                  key={i}
+                  className="relative mb-10 pl-20 font-mono text-xs before:absolute before:left-0 before:text-sm before:leading-12 before:text-green before:content-['▹']">
+                  {skill}
+                </li>
+              ))}
           </ul>
-        </StyledText>
+        </div>
 
-        <StyledPic>
-          <div className="wrapper">
+        <div className="relative max-w-300 max-md:mx-auto max-md:mt-50 max-md:mb-0 max-md:w-[70%]">
+          {/* A green-tinted, grayscale photo in a frame that it lifts off on hover */}
+          <div className="group relative block w-full rounded bg-green card-shadow before:absolute before:top-0 before:left-0 before:block before:size-full before:rounded before:bg-navy before:mix-blend-screen before:transition-all after:absolute after:top-14 after:left-14 after:-z-1 after:block after:size-full after:rounded after:border-2 after:border-green after:transition-all hover:-translate-4 hover:outline-0 hover:after:translate-8 focus:-translate-4 focus:outline-0 focus:after:translate-8">
             <StaticImage
-              className="img"
+              className="relative rounded mix-blend-multiply grayscale transition-all group-hover:mix-blend-normal group-hover:filter-none group-focus:mix-blend-normal group-focus:filter-none"
               src="../../images/me.jpg"
               width={500}
               quality={95}
@@ -180,9 +79,9 @@ const About = () => {
               alt="Headshot"
             />
           </div>
-        </StyledPic>
+        </div>
       </div>
-    </StyledAboutSection>
+    </section>
   );
 };
 
