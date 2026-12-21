@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { StyleSheetManager, ThemeProvider } from 'styled-components';
 import { Loader, Nav, Social, Email, Footer } from '@components';
-import { theme } from '@styles';
 
 const Layout = ({ children, location }) => {
   const isHome = location.pathname === '/';
@@ -43,29 +41,24 @@ const Layout = ({ children, location }) => {
   return (
     <>
       <div id="root">
-        {/* styled-components v6 no longer adds vendor prefixes by default */}
-        <StyleSheetManager enableVendorPrefixes>
-          <ThemeProvider theme={theme}>
-            <a className="skip-to-content" href="#content">
-              Skip to Content
-            </a>
+        <a className="skip-to-content" href="#content">
+          Skip to Content
+        </a>
 
-            {isLoading && isHome ? (
-              <Loader finishLoading={() => setIsLoading(false)} />
-            ) : (
-              <div className="flex min-h-screen flex-col">
-                <Nav isHome={isHome} />
-                <Social isHome={isHome} />
-                <Email isHome={isHome} />
+        {isLoading && isHome ? (
+          <Loader finishLoading={() => setIsLoading(false)} />
+        ) : (
+          <div className="flex min-h-screen flex-col">
+            <Nav isHome={isHome} />
+            <Social isHome={isHome} />
+            <Email isHome={isHome} />
 
-                <div id="content">
-                  {children}
-                  <Footer />
-                </div>
-              </div>
-            )}
-          </ThemeProvider>
-        </StyleSheetManager>
+            <div id="content">
+              {children}
+              <Footer />
+            </div>
+          </div>
+        )}
       </div>
     </>
   );
