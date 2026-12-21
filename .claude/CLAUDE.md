@@ -4,15 +4,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Node version is pinned in `.nvmrc` (24, run `nvm install`; Gatsby 5 supports Node >=18 <26 and lint-staged needs >=22.22). The project uses Gatsby 5, React 19 and yarn 1 (`yarn.lock`).
+Node version is pinned in `.nvmrc` (24, run `nvm install`; Gatsby 5 supports Node >=18 <26 and lint-staged needs >=22.22). The project uses Gatsby 5, React 19 and pnpm (version pinned by `packageManager` in `package.json`, lockfile `pnpm-lock.yaml`).
 
-- `yarn`: install dependencies
-- `npm start` / `npm run develop`: dev server (http://localhost:8000, GraphiQL at `/___graphql`)
-- `npm run build`: static production build into `public/`
-- `npm run serve`: preview the production build
-- `npm run clean`: clear the Gatsby cache (`.cache/`, `public/`); try this first when GraphQL/schema or image errors look stale
-- `npm run format`: Prettier over all js/jsx/json/md
-- Lint: `npx eslint .` (ESLint 9 flat config in `eslint.config.js`, ported from `@upstatement/eslint-config/react`; formatting is left to Prettier via `@upstatement/prettier-config`). ESLint stays on 9 and Babel on 7 until eslint-plugin-react / jsx-a11y / @babel/eslint-parser support ESLint 10 and Gatsby supports Babel 8.
+- `pnpm install`: install dependencies
+- `pnpm start` / `pnpm develop`: dev server (http://localhost:8000, GraphiQL at `/___graphql`)
+- `pnpm build`: static production build into `public/`
+- `pnpm serve`: preview the production build
+- `pnpm clean`: clear the Gatsby cache (`.cache/`, `public/`); try this first when GraphQL/schema or image errors look stale
+- `pnpm format`: Prettier over all js/jsx/json/md
+- Lint: `pnpm exec eslint .` (ESLint 9 flat config in `eslint.config.js`, ported from `@upstatement/eslint-config/react`; formatting is left to Prettier via `@upstatement/prettier-config`). ESLint stays on 9 and Babel on 7 until eslint-plugin-react / jsx-a11y / @babel/eslint-parser support ESLint 10 and Gatsby supports Babel 8.
+
+**Dependency pins live in `pnpm-workspace.yaml`, not `package.json`.** Its `overrides` force patched versions of transitive dependencies (the Dependabot fixes). pnpm ignores a Yarn-style `resolutions` field, so never add one. Its `allowBuilds` lists which dependencies may run install scripts: `lmdb` and `msgpackr-extract` (native modules Gatsby needs) are allowed; the rest are banners, a network fetch with a built-in fallback (`gatsby`) or optional source builds, and are denied. pnpm refuses to install when a dependency with an install script is in neither list: read the script, then run `pnpm approve-builds <pkg>` or `pnpm approve-builds '!<pkg>'`. The `node_modules` layout is strict, so import only packages declared in `package.json`.
 
 There is no test suite. A Husky pre-commit hook runs `lint-staged`, which applies `prettier --write` (which also sorts Tailwind classes) and `eslint --fix` to staged files.
 
