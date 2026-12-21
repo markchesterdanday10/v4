@@ -47,16 +47,16 @@ Yes, you can fork this repo. Please give me proper credit by linking back to [br
    nvm install
    ```
 
-3. Install dependencies
+3. Install dependencies with [pnpm](https://pnpm.io) (`corepack enable` installs the version pinned in `package.json`)
 
    ```sh
-   yarn
+   pnpm install
    ```
 
 4. Start the development server
 
    ```sh
-   npm start
+   pnpm start
    ```
 
 ## 🚀 Building and Running for Production
@@ -64,13 +64,13 @@ Yes, you can fork this repo. Please give me proper credit by linking back to [br
 1. Generate a full static production build
 
    ```sh
-   npm run build
+   pnpm build
    ```
 
 1. Preview the site as it will appear once deployed
 
    ```sh
-   npm run serve
+   pnpm serve
    ```
 
 ## 🎨 Color Reference

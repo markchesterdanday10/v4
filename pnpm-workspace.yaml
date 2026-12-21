@@ -1,0 +1,23 @@
+allowBuilds:
+  '@parcel/watcher': false
+  core-js: false
+  core-js-pure: false
+  es5-ext: false
+  gatsby: false
+  gatsby-cli: false
+  lmdb: true
+  msgpackr-extract: true
+  scrollreveal: false
+overrides:
+  '@graphql-tools/utils': ^12.0.1
+  cookie: ^0.7.2
+  css-what: ^8.1.0
+  immutable: ^3.8.4
+  lodash: ^4.18.1
+  path-to-regexp: ~0.1.13
+  serialize-javascript: ^7.1.3
+  sharp: ^0.35.5
+  tmp: ^0.2.7
+  uuid: ^11.1.1
+  webpack: ^5.104.1
+  webpack-dev-middleware: ^7.4.6
