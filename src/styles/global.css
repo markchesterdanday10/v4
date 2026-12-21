@@ -1,0 +1,11 @@
+/*
+ * Tailwind entry point, imported once from gatsby-browser.js.
+ *
+ * Preflight (Tailwind's CSS reset) is left out on purpose: the site was designed on top of
+ * browser defaults plus its own base styles, and Markdown content (posts, job descriptions)
+ * relies on default list, heading and paragraph styles that Preflight would strip.
+ */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
