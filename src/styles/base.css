@@ -90,20 +90,6 @@
     @variant max-xs {
       padding: 125px 25px;
     }
-
-    &.fillHeight {
-      padding: 0 150px;
-
-      @variant max-lg {
-        padding: 0 100px;
-      }
-      @variant max-md {
-        padding: 0 50px;
-      }
-      @variant max-xs {
-        padding: 0 25px;
-      }
-    }
   }
 
   section {
