@@ -1,0 +1,43 @@
+diff --git a/dist/fetch-remote-file.js b/dist/fetch-remote-file.js
+index 2653211d2474e1043df96a728652c0bcc2fc6cfe..6fc6bce8b317241b7eed8ba304e4edaf6410a790 100644
+--- a/dist/fetch-remote-file.js
++++ b/dist/fetch-remote-file.js
+@@ -3,7 +3,6 @@
+ var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
+ exports.__esModule = true;
+ exports.fetchRemoteFile = fetchRemoteFile;
+-var _fileType = _interopRequireDefault(require("file-type"));
+ var _path = _interopRequireDefault(require("path"));
+ var _fsExtra = _interopRequireDefault(require("fs-extra"));
+ var _fastq = _interopRequireDefault(require("fastq"));
+@@ -172,7 +171,9 @@ async function fetchFile({
+       // If the user did not provide an extension and we couldn't get one from remote file, try and guess one
+       if (!ext) {
+         // if this is fresh response - try to guess extension and cache result for future
+-        const filetype = await _fileType.default.fromFile(tmpFilename);
++        // file-type >=17 is ESM-only and renamed fromFile/fromBuffer: import it where it is used.
++        const { fileTypeFromFile } = await import("file-type");
++        const filetype = await fileTypeFromFile(tmpFilename);
+         if (filetype) {
+           ext = `.${filetype.ext}`;
+           filename += ext;
+diff --git a/dist/fetch-remote-file.mjs b/dist/fetch-remote-file.mjs
+index 06ac6930ecda4e82402f69d329162bf341f6aca4..f1669f7608d72d2e7ffcb16bbb079aa2119636cf 100644
+--- a/dist/fetch-remote-file.mjs
++++ b/dist/fetch-remote-file.mjs
+@@ -1,4 +1,3 @@
+-import fileType from "file-type";
+ import path from "path";
+ import fs from "fs-extra";
+ import Queue from "fastq";
+@@ -167,7 +166,9 @@ async function fetchFile({
+       // If the user did not provide an extension and we couldn't get one from remote file, try and guess one
+       if (!ext) {
+         // if this is fresh response - try to guess extension and cache result for future
+-        const filetype = await fileType.fromFile(tmpFilename);
++        // file-type >=17 is ESM-only and renamed fromFile/fromBuffer: import it where it is used.
++        const { fileTypeFromFile } = await import("file-type");
++        const filetype = await fileTypeFromFile(tmpFilename);
+         if (filetype) {
+           ext = `.${filetype.ext}`;
+           filename += ext;
