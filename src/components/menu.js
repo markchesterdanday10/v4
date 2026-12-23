@@ -99,13 +99,12 @@ const Menu = ({ ref }) => {
           </div>
         </button>
 
+        {/* Closed, the menu is inert: its links can't be focused or clicked, even while it slides out */}
         <aside
           aria-hidden={!menuOpen}
-          // Predates the migration: styled.aside used to hide this from jsx-a11y
-          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-          tabIndex={menuOpen ? 1 : -1}
+          inert={!menuOpen}
           className={clsx(
-            'fixed top-0 right-0 bottom-0 z-9 hidden h-screen w-[min(75vw,400px)] items-center justify-center bg-light-navy px-10 py-50 shadow-[-10px_0px_30px_-15px_var(--color-navy-shadow)] outline-0 transition-all max-md:flex',
+            'fixed top-0 right-0 bottom-0 z-9 hidden h-screen w-[min(75vw,400px)] items-center justify-center bg-light-navy px-10 py-50 shadow-[-10px_0px_30px_-15px_var(--color-navy-shadow)] transition-all max-md:flex',
             menuOpen ? 'visible translate-x-0' : 'invisible translate-x-[100vw]',
           )}>
           <nav
