@@ -60,7 +60,7 @@ const About = () => {
               skills.map((skill, i) => (
                 <li
                   key={i}
-                  className="relative mb-10 pl-20 font-mono text-xs before:absolute before:left-0 before:text-sm before:leading-12 before:text-green before:content-['▹']">
+                  className="relative mb-10 pl-20 font-mono text-xs before:absolute before:left-0 before:text-sm before:leading-12 before:text-accent before:content-['▹']">
                   {skill}
                 </li>
               ))}
@@ -68,8 +68,8 @@ const About = () => {
         </div>
 
         <div className="relative max-w-300 max-md:mx-auto max-md:mt-50 max-md:mb-0 max-md:w-[70%]">
-          {/* A green-tinted, grayscale photo in a frame that it lifts off on hover */}
-          <div className="group relative block w-full rounded bg-green card-shadow before:absolute before:top-0 before:left-0 before:block before:size-full before:rounded before:bg-navy before:mix-blend-screen before:transition-all after:absolute after:top-14 after:left-14 after:-z-1 after:block after:size-full after:rounded after:border-2 after:border-green after:transition-all hover:-translate-4 hover:outline-0 hover:after:translate-8 focus:-translate-4 focus:outline-0 focus:after:translate-8">
+          {/* A accent-tinted, grayscale photo in a frame that it lifts off on hover */}
+          <div className="group relative block w-full rounded bg-accent card-shadow before:absolute before:top-0 before:left-0 before:block before:size-full before:rounded before:bg-navy before:mix-blend-screen before:transition-all after:absolute after:top-14 after:left-14 after:-z-1 after:block after:size-full after:rounded after:border-2 after:border-accent after:transition-all hover:-translate-4 hover:outline-0 hover:after:translate-8 focus:-translate-4 focus:outline-0 focus:after:translate-8">
             <StaticImage
               className="relative rounded mix-blend-multiply grayscale transition-all group-hover:mix-blend-normal group-hover:filter-none group-focus:mix-blend-normal group-focus:filter-none"
               src="../../images/me.jpg"

@@ -115,8 +115,8 @@ const Jobs = () => {
                   aria-selected={activeTabId === i ? true : false}
                   aria-controls={`panel-${i}`}
                   className={clsx(
-                    'relative flex h-(--tab-height) w-full items-center border-l-2 border-lightest-navy bg-transparent px-20 pt-0 pb-2 text-left font-mono text-xs whitespace-nowrap no-underline transition-all hover:bg-light-navy hover:text-green focus:bg-light-navy focus-visible:text-green focus-visible:outline-0 max-md:px-15 max-sm:min-w-120 max-sm:justify-center max-sm:border-b-2 max-sm:border-l-0 max-sm:pb-0 max-sm:text-center',
-                    activeTabId === i ? 'text-green' : 'text-slate',
+                    'relative flex h-(--tab-height) w-full items-center border-l-2 border-lightest-navy bg-transparent px-20 pt-0 pb-2 text-left font-mono text-xs whitespace-nowrap no-underline transition-all hover:bg-light-navy hover:text-accent focus:bg-light-navy focus-visible:text-accent focus-visible:outline-0 max-md:px-15 max-sm:min-w-120 max-sm:justify-center max-sm:border-b-2 max-sm:border-l-0 max-sm:pb-0 max-sm:text-center',
+                    activeTabId === i ? 'text-accent' : 'text-slate',
                   )}>
                   <span>{company}</span>
                 </button>
@@ -126,7 +126,7 @@ const Jobs = () => {
           {/* Marks the active tab: a vertical bar beside it, or a line under it on small screens */}
           <div
             style={{ '--active-tab': activeTabId }}
-            className="absolute top-0 left-0 z-10 h-(--tab-height) w-2 translate-y-[calc(var(--active-tab)*var(--tab-height))] rounded bg-green transition-transform delay-100 max-sm:top-auto max-sm:bottom-0 max-sm:ml-50 max-sm:h-2 max-sm:w-full max-sm:max-w-(--tab-width) max-sm:translate-x-[calc(var(--active-tab)*var(--tab-width))] max-sm:translate-y-0 max-xs:ml-25"
+            className="absolute top-0 left-0 z-10 h-(--tab-height) w-2 translate-y-[calc(var(--active-tab)*var(--tab-height))] rounded bg-accent transition-transform delay-100 max-sm:top-auto max-sm:bottom-0 max-sm:ml-50 max-sm:h-2 max-sm:w-full max-sm:max-w-(--tab-width) max-sm:translate-x-[calc(var(--active-tab)*var(--tab-width))] max-sm:translate-y-0 max-xs:ml-25"
           />
         </div>
 
@@ -154,7 +154,7 @@ const Jobs = () => {
                     className="h-auto w-full px-5 py-10 [&_ul]:fancy-list">
                     <h3 className="mb-2 text-xxl leading-[1.3] font-medium">
                       <span>{title}</span>
-                      <span className="text-green">
+                      <span className="text-accent">
                         &nbsp;@&nbsp;
                         <a href={url} className="inline-link">
                           {company}

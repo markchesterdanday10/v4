@@ -78,7 +78,7 @@ const Featured = () => {
                       : 'col-[1/7] max-lg:col-[1/9] max-xs:p-[30px_25px_20px]',
                   )}>
                   <div>
-                    <p className="mx-0 my-10 font-mono text-xs font-normal text-green">
+                    <p className="mx-0 my-10 font-mono text-xs font-normal text-accent">
                       Featured Project
                     </p>
 
@@ -150,7 +150,7 @@ const Featured = () => {
                   </div>
                 </div>
 
-                {/* A green-tinted, grayscale screenshot that gets its color back on hover */}
+                {/* A accent-tinted, grayscale screenshot that gets its color back on hover */}
                 <div
                   className={clsx(
                     'relative z-1 row-[1/-1] card-shadow max-md:col-[1/-1] max-md:h-full max-md:opacity-25',
@@ -158,7 +158,7 @@ const Featured = () => {
                   )}>
                   <a
                     href={external ? external : github ? github : '#'}
-                    className="group relative z-1 size-full rounded bg-green align-middle before:absolute before:inset-0 before:z-3 before:size-full before:bg-navy before:mix-blend-screen before:transition-all hover:bg-transparent hover:outline-0 hover:before:bg-transparent hover:before:filter-none focus:bg-transparent focus:outline-0 focus:before:bg-transparent focus:before:filter-none">
+                    className="group relative z-1 size-full rounded bg-accent align-middle before:absolute before:inset-0 before:z-3 before:size-full before:bg-navy before:mix-blend-screen before:transition-all hover:bg-transparent hover:outline-0 hover:before:bg-transparent hover:before:filter-none focus:bg-transparent focus:outline-0 focus:before:bg-transparent focus:before:filter-none">
                     <GatsbyImage
                       image={image}
                       alt={title}

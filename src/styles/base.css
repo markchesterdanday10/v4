@@ -21,7 +21,7 @@
 
   /* Provide basic, default focus styles. */
   :focus {
-    outline: 2px dashed var(--color-green);
+    outline: 2px dashed var(--color-accent);
     outline-offset: 3px;
   }
 
@@ -33,7 +33,7 @@
 
   /* If :focus-visible is supported, provide enhanced focus styles for keyboard focus */
   :focus-visible {
-    outline: 2px dashed var(--color-green);
+    outline: 2px dashed var(--color-accent);
     outline-offset: 3px;
   }
 
@@ -156,7 +156,7 @@
 
     &:hover,
     &:focus {
-      color: var(--color-green);
+      color: var(--color-accent);
     }
   }
 
@@ -204,7 +204,7 @@
   }
 
   blockquote {
-    border-left-color: var(--color-green);
+    border-left-color: var(--color-accent);
     border-left-style: solid;
     border-left-width: 1px;
     margin-left: 0px;
@@ -230,7 +230,7 @@
   }
 
   #logo {
-    color: var(--color-green);
+    color: var(--color-accent);
   }
 
   .gatsby-image-outer-wrapper {
