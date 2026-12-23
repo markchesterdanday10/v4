@@ -38,7 +38,7 @@ const PensievePage = ({ location, data }) => {
                 <li key={i} className="group cursor-default transition-all">
                   <div className="relative flex h-full flex-col items-start justify-between rounded bg-light-navy px-28 py-32 card-shadow transition-all motion-safe:group-focus-within:-translate-y-7 motion-safe:group-hover:-translate-y-7">
                     <header className="w-full">
-                      <div className="mb-30 -ml-5 flex items-center justify-between text-green [&_svg]:size-40">
+                      <div className="mb-30 -ml-5 flex items-center justify-between text-accent [&_svg]:size-40">
                         <IconBookmark />
                       </div>
                       <h5 className="mx-0 mt-0 mb-10 text-xxl text-lightest-slate">
@@ -60,7 +60,7 @@ const PensievePage = ({ location, data }) => {
                         {tags.map((tag, i) => (
                           <li
                             key={i}
-                            className="font-mono text-xxs leading-[1.75] text-green not-last-of-type:mr-15">
+                            className="font-mono text-xxs leading-[1.75] text-accent not-last-of-type:mr-15">
                             <Link
                               to={`/pensieve/tags/${kebabCase(tag)}/`}
                               className="inline-link z-1 w-full">

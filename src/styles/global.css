@@ -46,8 +46,8 @@
   --color-light-slate: #a8b2d1;
   --color-lightest-slate: #ccd6f6;
   --color-white: #e6f1ff;
-  --color-green: #64ffda;
-  --color-green-tint: rgba(100, 255, 218, 0.1);
+  --color-accent: #e95420;
+  --color-accent-tint: rgba(233, 84, 32, 0.1);
   --color-pink: #f57dff;
   --color-blue: #57cbff;
   --color-charcoal: #101010;

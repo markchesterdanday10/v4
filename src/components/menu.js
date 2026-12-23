@@ -105,9 +105,9 @@ const Menu = ({ ref }) => {
             {/* Three bars (the box and its ::before and ::after) that turn into an X */}
             <div
               className={clsx(
-                'absolute top-1/2 right-0 h-2 w-(--hamburger-width) rounded bg-green transition-transform duration-220',
-                'before:absolute before:right-0 before:left-auto before:block before:h-2 before:rounded before:bg-green',
-                'after:absolute after:right-0 after:left-auto after:block after:h-2 after:rounded after:bg-green',
+                'absolute top-1/2 right-0 h-2 w-(--hamburger-width) rounded bg-accent transition-transform duration-220',
+                'before:absolute before:right-0 before:left-auto before:block before:h-2 before:rounded before:bg-accent',
+                'after:absolute after:right-0 after:left-auto after:block after:h-2 after:rounded after:bg-accent',
                 menuOpen
                   ? 'transform-[rotate(225deg)] delay-120 ease-[cubic-bezier(0.215,0.61,0.355,1)] before:top-0 before:w-full before:opacity-0 before:[transition:var(--ham-before-active)] after:bottom-0 after:w-full after:transform-[rotate(-90deg)] after:[transition:var(--ham-after-active)]'
                   : 'transform-[rotate(0deg)] ease-[cubic-bezier(0.55,0.055,0.675,0.19)] before:-top-10 before:w-[120%] before:opacity-100 before:[transition:var(--ham-before)] after:-bottom-10 after:w-[80%] after:transform-[rotate(0)] after:[transition:var(--ham-after)]',
@@ -133,7 +133,7 @@ const Menu = ({ ref }) => {
                 {navLinks.map(({ url, name }, i) => (
                   <li
                     key={i}
-                    className="relative mx-auto mb-20 text-[clamp(var(--text-sm),4vw,var(--text-lg))] [counter-increment:item_1] before:mb-5 before:block before:text-sm before:text-green before:content-['0'_counter(item)_'.'] max-sm:mb-10">
+                    className="relative mx-auto mb-20 text-[clamp(var(--text-sm),4vw,var(--text-lg))] [counter-increment:item_1] before:mb-5 before:block before:text-sm before:text-accent before:content-['0'_counter(item)_'.'] max-sm:mb-10">
                     <Link
                       to={url}
                       onClick={() => setMenuOpen(false)}

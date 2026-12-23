@@ -63,7 +63,7 @@ const Projects = () => {
       <div className="relative flex h-full flex-col items-start justify-between overflow-auto rounded bg-light-navy px-28 py-32 card-shadow transition-all motion-safe:group-focus-within:-translate-y-7 motion-safe:group-hover:-translate-y-7">
         <header>
           <div className="mb-35 flex items-center justify-between">
-            <div className="text-green [&_svg]:size-40">
+            <div className="text-accent [&_svg]:size-40">
               <Icon name="Folder" />
             </div>
             <div className="-mr-10 flex items-center text-light-slate">

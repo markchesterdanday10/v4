@@ -50,7 +50,7 @@ To change what the site shows, edit or add Markdown; components rarely need to c
 
 **Styling**: Tailwind CSS v4 utility classes, compiled by `@tailwindcss/postcss` through `gatsby-plugin-postcss` (`postcss.config.js`). `src/styles/global.css` is the single entry, imported in `gatsby-browser.js`; it pulls in the partials next to it:
 
-- `global.css`: the `@theme` design tokens (colors such as `navy`, `slate`, `green`; text sizes `xxs`…`heading`; breakpoints `xs` 480, `sm` 600, `md` 768, `lg` 1080), the custom variants (`hover:` also on touch devices, `short-screen:`) and layout variables such as `--nav-height`.
+- `global.css`: the `@theme` design tokens (colors such as `navy`, `slate`, `accent`; text sizes `xxs`…`heading`; breakpoints `xs` 480, `sm` 600, `md` 768, `lg` 1080), the custom variants (`hover:` also on touch devices, `short-screen:`) and layout variables such as `--nav-height`.
 - `base.css`: element styles (the old GlobalStyle); `fonts.css`: `@font-face`; `transitions.css`: the react-transition-group classes; `prism.css`: code highlighting.
 - `utilities.css`: custom `@utility` classes for the shared styles: `btn`, `btn-sm`, `btn-lg`, `inline-link`, `card-shadow`, `fancy-list`, `big-heading`, `medium-heading`, `numbered-heading`, `overline-text`, `subtitle`, `breadcrumb`, `skip-to-content`.
 

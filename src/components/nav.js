@@ -11,7 +11,7 @@ import { IconLogo, IconHex } from '@components/icons';
 
 // Numbered by the `item` counter that the <nav> resets
 const navLinkClass =
-  "p-10 before:mr-5 before:text-right before:text-xxs before:text-green before:content-['0'_counter(item)_'.']";
+  "p-10 before:mr-5 before:text-right before:text-xxs before:text-accent before:content-['0'_counter(item)_'.']";
 
 const Nav = ({ isHome }) => {
   const [isMounted, setIsMounted] = useState(!isHome);
@@ -56,7 +56,7 @@ const Nav = ({ isHome }) => {
 
   // On hover the logo lifts off the hexagon behind it
   const logoClass =
-    'group relative z-1 size-42 text-green hover:-translate-4 hover:outline-none focus:-translate-4 focus:outline-none';
+    'group relative z-1 size-42 text-accent hover:-translate-4 hover:outline-none focus:-translate-4 focus:outline-none';
   const logoContent = (
     <>
       <div className="absolute top-0 left-0 -z-1 group-hover:translate-x-4 group-hover:translate-y-3 group-focus:translate-x-4 group-focus:translate-y-3 motion-safe:transition-all">

@@ -22,7 +22,7 @@ const NotFoundPage = ({ location }) => {
 
   const content = (
     <main className="flex flex-col items-center justify-center py-0" ref={contentRef}>
-      <h1 className="font-mono text-[clamp(100px,25vw,200px)] leading-none text-green">404</h1>
+      <h1 className="font-mono text-[clamp(100px,25vw,200px)] leading-none text-accent">404</h1>
       <h2 className="text-[clamp(30px,5vw,50px)] font-normal">Page Not Found</h2>
       <Link to="/" className="mt-40 btn-lg">
         Go Home
