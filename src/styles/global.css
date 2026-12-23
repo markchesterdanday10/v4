@@ -50,6 +50,8 @@
   --color-green-tint: rgba(100, 255, 218, 0.1);
   --color-pink: #f57dff;
   --color-blue: #57cbff;
+  --color-charcoal: #101010;
+  --color-grid-line: rgba(255, 255, 255, 0.06);
 
   --font-sans:
     'Calibre', 'Inter', 'San Francisco', 'SF Pro Text', -apple-system, system-ui, sans-serif;
@@ -86,6 +88,8 @@
   :root {
     --nav-height: 100px;
     --nav-scroll-height: 70px;
+
+    --grid-size: 40px;
 
     --tab-height: 42px;
     --tab-width: 120px;
