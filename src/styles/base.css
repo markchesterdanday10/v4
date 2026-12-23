@@ -14,6 +14,44 @@
     box-sizing: inherit;
   }
 
+  /*
+   * Custom cursors: the light set of "W11 Cursors Concept" by Jepri Creations, credited in the
+   * Footer as its licence requires. PNGs, because Safari can't load .cur, so each url() gives
+   * the hotspot (from the .cur header) and a system cursor fallback. To use one from a
+   * component, write cursor-(--cursor-default) rather than cursor-default.
+   */
+  :root {
+    --cursor-default: url('../images/cursors/arrow.png') 2 2, default;
+    --cursor-pointer: url('../images/cursors/hand.png') 6 1, pointer;
+    --cursor-text: url('../images/cursors/ibeam.png') 16 16, text;
+    --cursor-not-allowed: url('../images/cursors/no.png') 16 16, not-allowed;
+    --cursor-help: url('../images/cursors/help.png') 2 2, help;
+  }
+
+  html {
+    cursor: var(--cursor-default);
+  }
+
+  a[href],
+  button,
+  summary,
+  label[for],
+  [role='button'],
+  [role='tab'] {
+    cursor: var(--cursor-pointer);
+  }
+
+  input,
+  textarea,
+  [contenteditable] {
+    cursor: var(--cursor-text);
+  }
+
+  :disabled,
+  [aria-disabled='true'] {
+    cursor: var(--cursor-not-allowed);
+  }
+
   ::selection {
     background-color: var(--color-lightest-navy);
     color: var(--color-lightest-slate);
@@ -161,7 +199,6 @@
   }
 
   button {
-    cursor: pointer;
     border: 0;
     border-radius: 0;
   }
