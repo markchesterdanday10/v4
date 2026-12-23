@@ -19,9 +19,19 @@ const Nav = ({ isHome }) => {
   const [scrolledToTop, setScrolledToTop] = useState(true);
   const prefersReducedMotion = usePrefersReducedMotion();
 
-  const handleScroll = () => {
-    setScrolledToTop(window.pageYOffset < 50);
-  };
+  // Track the scroll position whatever the motion preference: only the header's reaction to it
+  // (shrinking, sliding away) is motion-safe, and the state must be right when that changes
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolledToTop(window.pageYOffset < 50);
+    };
+
+    // The page can start scrolled (a reload or a link to a #section)
+    handleScroll();
+    window.addEventListener('scroll', handleScroll);
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -32,12 +42,7 @@ const Nav = ({ isHome }) => {
       setIsMounted(true);
     }, 100);
 
-    window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      clearTimeout(timeout);
-      window.removeEventListener('scroll', handleScroll);
-    };
+    return () => clearTimeout(timeout);
   }, [prefersReducedMotion]);
 
   const timeout = isHome ? loaderDelay : 0;
