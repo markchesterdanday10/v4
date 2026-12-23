@@ -56,7 +56,12 @@
     overflow-x: hidden;
     -moz-osx-font-smoothing: grayscale;
     -webkit-font-smoothing: antialiased;
-    background-color: var(--color-navy);
+    background-color: var(--color-charcoal);
+    background-image:
+      linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+    background-position: center top;
     color: var(--color-slate);
     font-family: var(--font-sans);
     font-size: var(--text-xl);
