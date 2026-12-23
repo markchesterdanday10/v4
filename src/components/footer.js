@@ -60,6 +60,10 @@ const Footer = () => {
             </div>
           )}
         </a>
+        {/* The cursor pack's licence asks for a clear credit linking to the author: keep it */}
+        <a href="https://www.deviantart.com/jepricreations" className="block p-10">
+          Cursors by Jepri Creations
+        </a>
       </div>
     </footer>
   );
