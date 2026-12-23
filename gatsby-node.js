@@ -23,6 +23,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           node {
             frontmatter {
               slug
+              draft
             }
           }
         }
@@ -41,8 +42,12 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
     return;
   }
 
-  // Create post detail pages
-  const posts = result.data.postsRemark.edges;
+  // Create post detail pages. Drafts get one only in `gatsby develop`, to preview them: a
+  // production build leaves them out, so they can't be reached or end up in the sitemap.
+  const showDrafts = process.env.NODE_ENV === 'development';
+  const posts = result.data.postsRemark.edges.filter(
+    ({ node }) => showDrafts || !node.frontmatter.draft,
+  );
 
   posts.forEach(({ node }) => {
     createPage({

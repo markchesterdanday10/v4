@@ -31,7 +31,7 @@ A Gatsby static site: a single-page portfolio (`/`), a project archive (`/archiv
 
 To change what the site shows, edit or add Markdown; components rarely need to change.
 
-**Programmatic pages (`gatsby-node.js`)**: it creates a page per post (`src/templates/post.js`) and per tag at `/pensieve/tags/<kebab-tag>/` (`src/templates/tag.js`). `draft: true` posts are hidden from the Pensieve listing and tag index, but `gatsby-node` still creates their pages. `gatsby-node.js` also:
+**Programmatic pages (`gatsby-node.js`)**: it creates a page per post (`src/templates/post.js`) and per tag at `/pensieve/tags/<kebab-tag>/` (`src/templates/tag.js`). `draft: true` posts are hidden from the Pensieve listing and the tag pages; `gatsby-node` creates their pages only in `gatsby develop` (for previewing), never in a production build. `gatsby-node.js` also:
 
 - defines the webpack import aliases `@components`, `@config`, `@fonts`, `@hooks`, `@images`, `@pages`, `@styles`, `@utils`. Use these instead of relative paths.
 - null-loads `scrollreveal`, `animejs` and `miniraf` during SSR builds, because they touch `window`.
