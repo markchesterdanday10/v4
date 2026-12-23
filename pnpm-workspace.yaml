@@ -14,6 +14,7 @@ overrides:
   cookie: ^0.7.2
   css-what: ^8.1.0
   decode-uri-component: ^0.5.1
+  domutils: ^4.1.0
   file-type: ^21.3.1
   immutable: ^3.8.4
   lodash: ^4.18.1
@@ -25,6 +26,7 @@ overrides:
   webpack: ^5.104.1
   webpack-dev-middleware: ^7.4.6
 patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch
   gatsby-core-utils@4.16.0: patches/gatsby-core-utils@4.16.0.patch
   gatsby-parcel-config@1.16.0: patches/gatsby-parcel-config@1.16.0.patch
   gatsby-source-filesystem@5.16.0: patches/gatsby-source-filesystem@5.16.0.patch
