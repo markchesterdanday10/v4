@@ -96,7 +96,7 @@ const Featured = () => {
                       dangerouslySetInnerHTML={{ __html: html }}
                     />
 
-                    {tech.length && (
+                    {tech?.length > 0 && (
                       <ul
                         className={clsx(
                           'relative z-2 mx-0 mt-25 mb-10 flex list-none flex-wrap p-0 max-md:my-10',
