@@ -95,7 +95,7 @@ const Nav = ({ isHome }) => {
   return (
     <header
       className={clsx(
-        'pointer-events-auto! fixed top-0 z-11 flex h-(--nav-height) w-full items-center justify-between bg-navy/85 px-50 filter-none! backdrop-blur-[10px] transition-all select-auto! max-lg:px-40 max-md:px-25',
+        'pointer-events-auto! fixed top-0 z-11 flex h-(--nav-height) w-full items-center justify-between bg-charcoal/85 px-50 filter-none! backdrop-blur-[10px] transition-all select-auto! max-lg:px-40 max-md:px-25',
         scrolled &&
           'motion-safe:h-(--nav-scroll-height) motion-safe:shadow-[0_10px_30px_-10px_var(--color-navy-shadow)]',
         hidden && 'motion-safe:-translate-y-(--nav-scroll-height)',
