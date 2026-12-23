@@ -21,7 +21,7 @@ const Hero = () => {
       Hi, my name is
     </h1>
   );
-  const two = <h2 className="big-heading">Brittany Chiang.</h2>;
+  const two = <h2 className="big-heading">Mark Chester Danday.</h2>;
   const three = (
     <h3 className="big-heading mt-5 leading-[0.9] text-slate">I build things for the web.</h3>
   );

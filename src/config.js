@@ -1,5 +1,5 @@
 module.exports = {
-  email: 'brittany.chiang@gmail.com',
+  email: 'mark.chester.danday@gmail.com',
 
   socialMedia: [
     {

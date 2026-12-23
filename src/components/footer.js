@@ -42,8 +42,10 @@ const Footer = () => {
       </div>
 
       <div className="font-mono text-xxs leading-none text-light-slate">
+        <p className="m-0 p-10">Built by Mark Chester Danday</p>
+        {/* Credit to the original design, as its author asks of forks: keep it */}
         <a href="https://github.com/bchiang7/v4" className="p-10">
-          <div>Designed &amp; Built by Brittany Chiang</div>
+          <div>Designed by Brittany Chiang</div>
 
           {githubInfo.stars && githubInfo.forks && (
             <div className="mt-10 [&_svg]:mr-5 [&_svg]:inline-block [&_svg]:size-14">
