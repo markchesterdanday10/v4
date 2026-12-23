@@ -40,7 +40,7 @@ const ArchivePage = ({ location, data }) => {
         <div ref={revealTable} className="-mx-20 my-100 max-md:-mx-10 max-md:my-50">
           <table className="w-full border-collapse">
             <thead>
-              <tr className="cursor-default">
+              <tr className="cursor-(--cursor-default)">
                 <th className={cellClass}>Year</th>
                 <th className={cellClass}>Title</th>
                 <th className={`${cellClass} max-md:hidden`}>Made at</th>
@@ -57,7 +57,7 @@ const ArchivePage = ({ location, data }) => {
                     <tr
                       key={i}
                       ref={el => (revealProjects.current[i] = el)}
-                      className="cursor-default hover:bg-light-navy focus:bg-light-navy">
+                      className="cursor-(--cursor-default) hover:bg-light-navy focus:bg-light-navy">
                       <td className={`${tdClass} pr-20 overline-text max-md:pr-10 max-md:text-sm`}>
                         {`${new Date(date).getUTCFullYear()}`}
                       </td>

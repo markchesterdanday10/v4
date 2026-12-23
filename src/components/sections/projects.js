@@ -123,7 +123,7 @@ const Projects = () => {
   };
 
   // The card lifts when hovered or when a link in it is focused
-  const projectClass = 'group relative cursor-default transition-all';
+  const projectClass = 'group relative cursor-(--cursor-default) transition-all';
 
   return (
     <section className="flex flex-col items-center">

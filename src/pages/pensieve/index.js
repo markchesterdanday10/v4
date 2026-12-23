@@ -35,7 +35,7 @@ const PensievePage = ({ location, data }) => {
 
               return (
                 // The card lifts when hovered or when a link in it is focused
-                <li key={i} className="group cursor-default transition-all">
+                <li key={i} className="group cursor-(--cursor-default) transition-all">
                   <div className="relative flex h-full flex-col items-start justify-between rounded bg-light-navy px-28 py-32 card-shadow transition-all motion-safe:group-focus-within:-translate-y-7 motion-safe:group-hover:-translate-y-7">
                     <header className="w-full">
                       <div className="mb-30 -ml-5 flex items-center justify-between text-accent [&_svg]:size-40">
