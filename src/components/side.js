@@ -15,7 +15,7 @@ const Side = ({ children, isHome, orientation }) => {
     }
     const timeout = setTimeout(() => setIsMounted(true), loaderDelay);
     return () => clearTimeout(timeout);
-  }, []);
+  }, [isHome, prefersReducedMotion]);
 
   const position = orientation === 'left' ? 'left-40 max-lg:left-20' : 'right-40 max-lg:right-20';
 

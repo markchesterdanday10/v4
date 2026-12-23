@@ -48,7 +48,7 @@ const Projects = () => {
     revealProjects.current
       .filter(ref => ref.current)
       .forEach((ref, i) => sr.reveal(ref.current, srConfig(i * 100)));
-  }, []);
+  }, [prefersReducedMotion]);
 
   const GRID_LIMIT = 6;
   const projects = data.projects.edges.filter(({ node }) => node);

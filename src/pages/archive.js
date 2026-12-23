@@ -22,7 +22,7 @@ const ArchivePage = ({ location, data }) => {
     sr.reveal(revealTitle.current, srConfig());
     sr.reveal(revealTable.current, srConfig(200, 0));
     revealProjects.current.forEach((ref, i) => sr.reveal(ref, srConfig(i * 10)));
-  }, []);
+  }, [prefersReducedMotion]);
 
   // Every cell: the outer ones get extra padding to line up with the page edge
   const cellClass = 'p-10 text-left first:pl-20 last:pr-20 max-md:first:pl-10 max-md:last:pr-10';

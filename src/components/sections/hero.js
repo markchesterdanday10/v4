@@ -14,7 +14,7 @@ const Hero = () => {
 
     const timeout = setTimeout(() => setIsMounted(true), navDelay);
     return () => clearTimeout(timeout);
-  }, []);
+  }, [prefersReducedMotion]);
 
   const one = (
     <h1 className="mb-30 ml-4 font-mono text-[clamp(var(--text-sm),5vw,var(--text-md))] font-normal text-accent max-xs:mb-20 max-xs:ml-2">
