@@ -83,6 +83,8 @@ const Menu = ({ ref }) => {
           onClick={toggleMenu}
           ref={buttonRef}
           aria-label="Menu"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
           className="relative z-10 -mr-15 hidden items-center justify-center border-0 bg-transparent p-15 text-inherit normal-case transition-[opacity,filter] duration-150 ease-linear max-md:flex">
           <div className="relative inline-block h-24 w-(--hamburger-width)">
             {/* Three bars (the box and its ::before and ::after) that turn into an X */}
@@ -101,6 +103,7 @@ const Menu = ({ ref }) => {
 
         {/* Closed, the menu is inert: its links can't be focused or clicked, even while it slides out */}
         <aside
+          id="mobile-menu"
           aria-hidden={!menuOpen}
           inert={!menuOpen}
           className={clsx(
