@@ -15,57 +15,6 @@ const Menu = ({ ref }) => {
   const buttonRef = useRef(null);
   const navRef = useRef(null);
 
-  let menuFocusables;
-  let firstFocusableEl;
-  let lastFocusableEl;
-
-  const setFocusables = () => {
-    menuFocusables = [buttonRef.current, ...Array.from(navRef.current.querySelectorAll('a'))];
-    firstFocusableEl = menuFocusables[0];
-    lastFocusableEl = menuFocusables[menuFocusables.length - 1];
-  };
-
-  const handleBackwardTab = e => {
-    if (document.activeElement === firstFocusableEl) {
-      e.preventDefault();
-      lastFocusableEl.focus();
-    }
-  };
-
-  const handleForwardTab = e => {
-    if (document.activeElement === lastFocusableEl) {
-      e.preventDefault();
-      firstFocusableEl.focus();
-    }
-  };
-
-  const onKeyDown = e => {
-    switch (e.key) {
-      case KEY_CODES.ESCAPE:
-      case KEY_CODES.ESCAPE_IE11: {
-        setMenuOpen(false);
-        break;
-      }
-
-      case KEY_CODES.TAB: {
-        if (menuFocusables && menuFocusables.length === 1) {
-          e.preventDefault();
-          break;
-        }
-        if (e.shiftKey) {
-          handleBackwardTab(e);
-        } else {
-          handleForwardTab(e);
-        }
-        break;
-      }
-
-      default: {
-        break;
-      }
-    }
-  };
-
   const onResize = e => {
     if (e.currentTarget.innerWidth > 768) {
       setMenuOpen(false);
@@ -73,16 +22,50 @@ const Menu = ({ ref }) => {
   };
 
   useEffect(() => {
-    document.addEventListener('keydown', onKeyDown);
     window.addEventListener('resize', onResize);
-
-    setFocusables();
-
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('resize', onResize);
-    };
+    return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  // Only while the menu is open: Tab cycles through the button and the menu links, and Escape
+  // closes the menu and hands focus back to the button. A closed menu leaves the keyboard alone.
+  useEffect(() => {
+    if (!menuOpen) {
+      return;
+    }
+
+    const focusables = [buttonRef.current, ...navRef.current.querySelectorAll('a')];
+    const firstFocusableEl = focusables[0];
+    const lastFocusableEl = focusables[focusables.length - 1];
+
+    const onKeyDown = e => {
+      switch (e.key) {
+        case KEY_CODES.ESCAPE:
+        case KEY_CODES.ESCAPE_IE11: {
+          setMenuOpen(false);
+          buttonRef.current.focus();
+          break;
+        }
+
+        case KEY_CODES.TAB: {
+          if (e.shiftKey && document.activeElement === firstFocusableEl) {
+            e.preventDefault();
+            lastFocusableEl.focus();
+          } else if (!e.shiftKey && document.activeElement === lastFocusableEl) {
+            e.preventDefault();
+            firstFocusableEl.focus();
+          }
+          break;
+        }
+
+        default: {
+          break;
+        }
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   // Blur the page behind the open menu and lock scrolling
   useEffect(() => {
